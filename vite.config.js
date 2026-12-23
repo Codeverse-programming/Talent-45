@@ -11,4 +11,5 @@ export default defineConfig({
     flowbiteReact()
     // flowbiteReact()
   ],
+  "base": "/talent-45/"
 });

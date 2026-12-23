@@ -4,7 +4,7 @@ import FindJobs from "./Pages/FindJobs/FindJobs"
 
 function App() {
   return (
-    <BrowserRouter basename="/talent-45">
+    <BrowserRouter>
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/jobs" element={<FindJobs />} />
