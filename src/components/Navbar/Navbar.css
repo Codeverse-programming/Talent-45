@@ -1,0 +1,217 @@
+
+/* General Navbar */
+.navbar {
+  width: 100%;
+  min-height: 90px;
+  background-color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Logo */
+.logo {
+  flex-shrink: 0;
+  color: #000;
+}
+
+.logo h2 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.logo p {
+  font-size: 20px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Navigation */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 55px;
+}
+
+.nav-menu ul {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-menu ul li a {
+  text-decoration: none;
+  color: #a8b3c4;
+  font-size: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.nav-menu ul li a:hover,
+.nav-menu ul li a.active-link {
+  color: #fff;
+}
+
+/* Login and Vacancy Button */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.login-link {
+  text-decoration: none;
+  color: #000;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.vacancy-btn {
+  background-color: #2161ed;
+  color: white;
+  text-decoration: none;
+  padding: 17px 28px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.3s ease;
+}
+
+.vacancy-btn:hover {
+  background-color: #174ac0;
+}
+
+/* Hamburger Menu */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-toggle span {
+  width: 27px;
+  height: 3px;
+  background-color: white;
+  border-radius: 5px;
+}
+
+/* Tablet Responsiveness */
+@media (max-width: 1450px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+
+  .nav-menu {
+    gap: 25px;
+  }
+
+  .nav-menu ul {
+    gap: 20px;
+  }
+
+  .nav-menu ul li a {
+    font-size: 15px;
+  }
+
+  .logo h2,
+  .logo p {
+    font-size: 17px;
+  }
+
+  .nav-actions {
+    gap: 12px;
+  }
+
+  .login-link {
+    font-size: 15px;
+  }
+
+  .vacancy-btn {
+    padding: 14px 20px;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 1050px) {
+  .navbar {
+    min-height: 75px;
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #1e293b;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 25px;
+    padding: 25px 20px;
+    box-sizing: border-box;
+    z-index: 1000;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .nav-menu ul li a {
+    font-size: 16px;
+  }
+
+  .nav-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .login-link {
+    color: #fff;
+  }
+
+  .vacancy-btn {
+    width: fit-content;
+  }
+}
+
+/* Small Mobile Screens */
+@media (max-width: 480px) {
+  .logo h2 {
+    font-size: 17px;
+  }
+
+  .logo p {
+    font-size: 14px;
+  }
+
+  .navbar {
+    padding: 12px 15px;
+  }
+}

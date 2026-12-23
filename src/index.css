@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz@0,14..32;1,14..32&display=swap');
+
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,700;1,700&display=swap');
+
+
+@theme {
+    --font-regular-font: "Poppins", sans-serif;
+    --font-semibold-font: "Poppins", sans-serif;
+    --font-bold-font: "Poppins", sans-serif;
+    --font-black-font: "Poppins", sans-serif;
+    --new-bg-color: #feb908;
+    --font-sub-heading-font: "Plus Jakarta Sans", sans-serif;
+    --font-paragraph-font: "Inter", sans-serif;
+}
+
+
+
+@import "tailwindcss";
+@import "flowbite-react/plugin/tailwindcss";
+@source "../.flowbite-react/class-list.json";
