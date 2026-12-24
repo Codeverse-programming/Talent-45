@@ -23,13 +23,13 @@ const Navbars = () => {
   const navLinks = [
     {
       name: "Home",
-      href: "/Talent-45",
+      to: "/Talent-45",
     },
     {
       name: "Find Jobs",
-      href: "/jobs",
+      to: "/jobs",
       dropdown: [
-        { name: "Browse Jobs", href: "/jobs" },
+        { name: "Browse Jobs", to: "/jobs" },
         { name: "Remote Jobs", href: "/jobs/remote" },
         { name: "Featured Jobs", href: "/jobs/featured" },
         { name: "Job Categories", href: "/jobs/categories" },
@@ -100,8 +100,8 @@ const Navbars = () => {
             {navLinks.map((link, index) => (
               <li key={index} className="relative group">
 
-                <a
-                  href={link.href}
+                <Link
+                  to={link.to}
                   className={`whitespace-nowrap text-xs font-semibold font-regular-font
         flex items-center gap-1 transition-colors duration-500
         hover:border-b-4 border-b-[#feb908] hover:text-blue-800
@@ -118,7 +118,7 @@ const Navbars = () => {
                       className="transition-transform duration-300 group-hover:rotate-180"
                     />
                   )}
-                </a>
+                </Link>
 
                 {/* Dropdown */}
                 {link.dropdown && (
@@ -129,7 +129,7 @@ const Navbars = () => {
                     {link.dropdown.map((item, i) => (
                       <Link
                         key={i}
-                        to={item.href}
+                        to={item.to}
                         className="block px-5 py-3 font-medium font-regular-font text-sm text-slate-700 transition-all duration-300
               hover:bg-blue-50 hover:text-blue-950
               hover:border-l-4 hover:border-[#feb908]"
