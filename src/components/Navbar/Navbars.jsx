@@ -20,48 +20,50 @@ const Navbars = () => {
   //   { name: "Contact Us", href: "#contact" },
   // ];
 
+
   const navLinks = [
     {
       name: "Home",
-      to: "/Talent-45",
+      to: "/",
     },
     {
       name: "Find Jobs",
       to: "/jobs",
       dropdown: [
         { name: "Browse Jobs", to: "/jobs" },
-        { name: "Remote Jobs", href: "/jobs/remote" },
-        { name: "Featured Jobs", href: "/jobs/featured" },
-        { name: "Job Categories", href: "/jobs/categories" },
+        { name: "Remote Jobs", to: "/jobs/remote" },
+        { name: "Featured Jobs", to: "/jobs/featured" },
+        { name: "Job Categories", to: "/jobs/categories" },
       ],
     },
     {
       name: "Career Resources",
-      href: "/career",
+      to: "/career",
       dropdown: [
-        { name: "Career Advice", href: "/career/advice" },
-        { name: "CV & Resume Tips", href: "/career/cv-tips" },
-        { name: "Interview Preparation", href: "/career/interview" },
+        { name: "Career Advice", to: "/career/advice" },
+        { name: "CV & Resume Tips", to: "/career/cv-tips" },
+        { name: "Interview Preparation", to: "/career/interview" },
       ],
     },
     {
       name: "For Employers",
-      href: "/employers",
+      to: "/employers",
       dropdown: [
-        { name: "Post a Vacancy", href: "/post-vacancy" },
-        { name: "Browse Candidates", href: "/candidates" },
-        { name: "Recruitment Solutions", href: "/solutions" },
+        { name: "Post a Vacancy", to: "/post-vacancy" },
+        { name: "Browse Candidates", to: "/candidates" },
+        { name: "Recruitment Solutions", to: "/solutions" },
       ],
     },
     {
       name: "About Us",
-      href: "/about",
+      to: "/about",
     },
     {
       name: "Contact",
-      href: "/contact",
+      to: "/contact",
     },
   ];
+
 
   return (
     <header className="w-full bg-white shadow-2xl px-10 md:px-14 xl:px-0 py-4 fixed z-40">
