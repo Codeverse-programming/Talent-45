@@ -6,7 +6,7 @@ function App() {
   return (
     <BrowserRouter>
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/Talent-45" element={<Home />} />
       <Route path="/jobs" element={<FindJobs />} />
     </Routes>
     </BrowserRouter>
