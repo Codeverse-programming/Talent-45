@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { useParams} from "react-router-dom";
-import { jobsDetails } from "./JobDetails";
+import { apiJob } from "./ApiJob";
 import {
     ArrowLeft,
     MapPin,
@@ -17,7 +17,7 @@ function JobDetails() {
     const { id } = useParams();
 
     // Find the selected job using the ID in the URL
-    const job = jobsDetails.find(
+    const job = apiJob.find(
         (item) => item.id === Number(id)
     );
 
