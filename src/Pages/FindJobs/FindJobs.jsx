@@ -4,6 +4,7 @@ import Navbars from '../../components/Navbar/Navbars'
 import findImage from '../../assets/images/findjob.png'
 import { Search, MapPin, Calendar, ArrowRight, UserRoundClockIcon, Handshake, CheckCheck, Check, Mail, BoxesLinkedIcon } from "lucide-react";
 import Layout from '../../components/Layout/Layout';
+import Footer from '../../components/Footer/Footer';
 
 
 function FindJobs() {
@@ -20,6 +21,7 @@ function FindJobs() {
       </section>
 
       <Layout />
+      <Footer />
     </div>
   )
 }

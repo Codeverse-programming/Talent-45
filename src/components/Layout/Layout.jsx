@@ -14,7 +14,7 @@ function Layout() {
   return (
     <div>
       <section className="filter">
-        <div className='px-10 xl:px-20 mt-10'>
+        <div className='px-10 xl:px-20 my-10'>
           <div className="grid grid-cols-12 gap-3">
             <div className="job-type bg-white shadow-2xl col-span-3 w-full p-5 h-fit sticky top-24">
               <h1 className=' font-sub-heading-font text-3xl pb-4'>Filter Jobs</h1>

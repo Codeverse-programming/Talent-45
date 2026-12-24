@@ -36,8 +36,8 @@ function Home() {
         </div>
       </section>
 
-      <section className="talent">
-        <div className='px-10 xl:px-20 mt-5 py-10'>
+      <section className="talent bg-blue-100">
+        <div className='px-10 xl:px-20 py-10'>
           <div className="heading flex justify-between mb-5">
             <h1 className=' font-bold-font font-bold text-xl md:text-2xl'>How Talent Works</h1>
             <a href="" className=' text-blue-800 font-semibold font-semibold-font flex items-center'>Learn More<ArrowRight size={16} /></a>
@@ -111,31 +111,31 @@ function Home() {
         </div>
       </section>
 
-      <section className="subscribe bg-[#020932]">
-        <div className='px-10 xl:px-20 mt-5'>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center justify-center h-fit px-5 pt-5 rounded-2xl">
+      <section className="subscribe bg-blue-300">
+        <div className='px-10 xl:px-20 py-8 mt-5'>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center justify-center h-fit rounded-2xl">
             <div className="text col-span-12 md:col-span-4 h-fit flex items-center gap-3">
               <Mail className='text-[#fea008]' size={48} />
               <div className="sub-text">
-                <h1 className=' font-sub-heading-font text-xl md:text-2xl text-white'>Subscribe to Job Alerts</h1>
-                <p className='text-white text-xs md:text-sm pt-3 font-regular-font'>Get the talent job opportunites delivered to your inbox.</p>
+                <h1 className=' font-sub-heading-font text-xl md:text-2xl text-black'>Subscribe to Job Alerts</h1>
+                <p className='text-black text-xs md:text-sm pt-3 font-regular-font'>Get the talent job opportunites delivered to your inbox.</p>
               </div>
             </div>
             <div className="form-mail col-span-12 md:col-span-5">
               <form action="" className='flex items-center'>
-                <input type="email" name="email-address" id="email-address" placeholder='Enter your email address' className=' bg-white p-3 rounded-tl-lg rounded-bl-lg w-full focus:border-0 outline-0 placeholder:font-regular-font' />
+                <input type="email" name="email-address" id="email-address" placeholder='Enter your email address' className=' bg-white border-2 border-gray-300 p-3 rounded-tl-lg rounded-bl-lg w-full focus:border-0 outline-0 placeholder:font-regular-font' />
 
                 <div className="button">
                   <a href="">
-                    <button className='bg-[#fea008] w-fit p-3 text-black font-sub-heading-font flex items-center rounded-tr-lg rounded-br-lg'>Subscribe</button>
+                    <button className='bg-[#fea008] w-fit p-3 text-black font-sub-heading-font border-2 border-[#fea008] flex items-center rounded-tr-lg rounded-br-lg'>Subscribe</button>
                   </a>
                 </div>
               </form>
             </div>
             <div className='col-span-12 md:col-span-3'>
               <div className="heading">
-                <h2 className=' text-white font-sub-heading-font pb-3'>Follow Us</h2>
-                <div className="icons text-white flex items-center gap-5">
+                <h2 className=' text-black font-sub-heading-font pb-3'>Follow Us</h2>
+                <div className="icons text-black flex items-center gap-5">
                   <FaLinkedin size={30} />
                   <FaXTwitter size={30} />
                   <FaFacebook size={30} />
