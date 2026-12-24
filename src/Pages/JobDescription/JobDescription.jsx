@@ -11,7 +11,11 @@ function JobDescription() {
                     <div className="heading">
                         <h3>Back to Jobs</h3>
                     </div>
-                    <div className="grid grid-cols-2"></div>
+                    <div className="grid grid-cols-2">
+                        <div className="job">
+                            
+                        </div>
+                    </div>
                 </div>
             </section>
         </div>

@@ -9,6 +9,7 @@ import { Search, MapPin, Calendar, ArrowRight, UserRoundClockIcon }
   from "lucide-react";
 import { Link } from "react-router-dom";
 import { jobsData } from './JobsData'
+import JobDetails from '../../Pages/JobDetails/JobDetails'
 
 function Layout() {
   return (
@@ -111,7 +112,7 @@ function Layout() {
                     <div className="flex items-center gap-6 mt-5 md:mt-0">
                       <span className="text-gray-500 text-sm font-regular-font flex gap-3 items-center"> <Calendar /> {job.date}</span>
 
-                      <Link to="/job-description">
+                      <Link to={`/jobs/${job.id}`}>
                       <button className="bg-blue-950 text-white px-5 py-3 rounded-lg cursor-pointer">
                         View Job
                       </button>
