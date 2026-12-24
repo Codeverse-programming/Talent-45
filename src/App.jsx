@@ -6,7 +6,7 @@ function App() {
   return (
     <HashRouter>
       <Routes>
-        <Route path="/Talent-45" element={<Home />} />
+        <Route path="/" element={<Home />} />
         <Route path="/jobs" element={<FindJobs />} />
       </Routes>
     </HashRouter>
