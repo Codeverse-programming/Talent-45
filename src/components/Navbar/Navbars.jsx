@@ -220,8 +220,8 @@ const Navbars = () => {
 
                 <div className="flex items-center justify-between">
 
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.to}
                     onClick={() => setMenuOpen(false)}
                     className={`block text-base font-semibold font-regular-font
           hover:text-blue-800 transition-colors
@@ -231,7 +231,7 @@ const Navbars = () => {
                       }`}
                   >
                     {link.name}
-                  </a>
+                  </Link>
 
                   {link.dropdown && (
                     <button
@@ -258,16 +258,16 @@ const Navbars = () => {
         border-[#feb908] bg-slate-50">
 
                     {link.dropdown.map((item, i) => (
-                      <a
+                      <Link
                         key={i}
-                        href={item.href}
+                        to={item.to}
                         onClick={() => setMenuOpen(false)}
                         className="px-5 py-3 text-sm font-medium font-regular-font text-slate-700
               hover:text-blue-950 hover:bg-blue-50
               transition-colors duration-300"
                       >
                         {item.name}
-                      </a>
+                      </Link>
                     ))}
 
                   </div>
