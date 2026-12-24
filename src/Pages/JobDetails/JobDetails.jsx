@@ -131,8 +131,8 @@ function JobDetails() {
         <section>
             <Navbars />
 
-            <div className="min-h-screen bg-slate-50 pt-26 sm:py-30 md:py-30">
-                <div className=" px-10 lg:max-w-8xl mx-auto xl:px-20">
+            <div className="min-h-screen bg-slate-50 pt-30 sm:py-30 md:py-30">
+                <div className=" px-6 lg:max-w-8xl mx-auto xl:px-20">
 
                     {/* Back to Jobs */}
                     <Link
@@ -160,15 +160,15 @@ function JobDetails() {
                                 </div>
 
                                 <div>
-                                    <h1 className="text-2xl md:text-4xl font-bold text-slate-950 mb-2 font-sub-heading-font">
+                                    <h1 className="text-xl md:text-4xl font-bold text-slate-950 mb-2 font-sub-heading-font">
                                         {job.title}
                                     </h1>
 
-                                    <p className="text-xl font-semibold text-slate-600 mb-4 font-regular-font">
+                                    <p className="text-lg font-semibold text-slate-600 mb-4 font-regular-font">
                                         {job.company}
                                     </p>
 
-                                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-slate-600 font-regular-font">
+                                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-slate-600 font-regular-font text-sm">
                                         <span className="flex items-center gap-2">
                                             <MapPin size={19} />
                                             {job.location}

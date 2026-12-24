@@ -72,10 +72,10 @@ const Navbars = () => {
         {/* Logo */}
         <div className=" text-[#1E293B]">
           <Link to="/">
-            <h2 className="text-4xl leading-5 font-bold font-black-font">
+            <h2 className=" text-3xl md:text-4xl leading-5 font-bold font-black-font">
               TALENT<span className=" text-[#feb908]">45</span>
             </h2>
-            <span className=" text-xs font-semibold font-semibold-font text-[#1E293B]"> Talent. Opportunity. Growth.</span>
+            <span className=" text-xs font-semibold font-semibold-font text-[#1E293B]"> Talent.Opportunity.Growth.</span>
           </Link>
         </div>
 
