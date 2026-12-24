@@ -11,7 +11,7 @@ function FindJobs() {
   return (
     <div>
         <Navbars />
-        <section className="hire hero bg-cover bg-left md:bg-top bg-no-repeat h-fit bg-linear-to-t from-black/80 to-transparent px-10 xl:px-20 py-30" style={{ backgroundImage: `linear-gradient(to right, rgba(0, 0, 40, 0.85), transparent), url(${findImage})` }}>
+        <section className="hire hero bg-cover bg-left md:bg-top bg-no-repeat h-fit bg-linear-to-t from-black/80 to-transparent px-5 xl:px-20 py-14 md:py-30" style={{ backgroundImage: `linear-gradient(to right, rgba(0, 0, 40, 0.85), transparent), url(${findImage})` }}>
         <div className="hire-text mt-20">
           <div className="text">
             <h1 className='text-2xl md:text-5xl font-bold font-sub-heading-font text-white '>Find Jobs</h1>

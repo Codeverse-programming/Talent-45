@@ -15,10 +15,10 @@ function Job() {
     return (
         <div className=' font-regular-font'>
             <section className="job-section">
-                <div className=" px-10 xl:px-20 mt-10">
+                <div className=" px-5 xl:px-20 mt-10">
                     <div className="heading flex justify-between mb-5">
-                        <h1 className=' font-bold-font font-bold text-xl md:text-2xl'>Featured Job <br className=' sm:hidden' /> Opportunities</h1>
-                        <Link to="/jobs" className=' text-blue-800 font-semibold flex items-center'>View All Jobs <ArrowRight size={16} /></Link>
+                        <h1 className=' font-bold-font font-bold text-lg md:text-2xl'>Featured Job <br className=' sm:hidden' /> Opportunities</h1>
+                        <Link to="/jobs" className=' text-blue-800 font-semibold flex items-center text-sm md:text-xl'>View All Jobs <ArrowRight size={16} /></Link>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
                         <div className="job-offers bg-white p-5 h-fit rounded-lg shadow-md relative" data-aos="fade-down" data-aos-duration="1000">

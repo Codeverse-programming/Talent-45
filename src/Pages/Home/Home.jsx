@@ -22,13 +22,13 @@ function Home() {
       <Job />
       <Services />
 
-      <section className="hire hero bg-cover bg-left md:bg-top bg-no-repeat h-fit bg-linear-to-t from-black/80 to-transparent px-10 xl:px-20 py-10 " style={{ backgroundImage: `linear-gradient(to right, rgba(0, 0, 40, 0.85), transparent), url(${hireImage})` }}>
-        <div className="hire-text flex items-center justify-between">
+      <section className="hire hero bg-cover bg-left md:bg-top bg-no-repeat h-fit bg-linear-to-t from-black/80 to-transparent px-5 xl:px-20 py-10 " style={{ backgroundImage: `linear-gradient(to right, rgba(0, 0, 40, 0.85), transparent), url(${hireImage})` }}>
+        <div className="hire-text flex flex-wrap md:flex-nowrap items-center justify-between">
           <div className="text">
             <h1 className='text-2xl md:text-3xl font-bold font-sub-heading-font text-white '>Hire Exceptional Talent</h1>
             <p className=' text-white font-regular-font font-normal text-sm pt-3  md:text-lg'>Partner with Talent45 to build a high-performing team.</p>
           </div>
-          <div className="buton">
+          <div className="buton mt-5 md:mt-5">
             <a href="#post-vacancy" className="whitespace-nowrap rounded-sm bg-[#feb908] px-5 py-3 font-semibold font-semibold-font text-black hover:bg-[#fea008] hover:transition-all hover:duration-500 hover:text-white flex items-center">
               Partner with Us <ArrowRight size={20} className=' font-bold' />
             </a>
@@ -37,10 +37,10 @@ function Home() {
       </section>
 
       <section className="talent bg-blue-100">
-        <div className='px-10 xl:px-20 py-10'>
+        <div className='px-5 xl:px-20 py-10'>
           <div className="heading flex justify-between mb-5">
-            <h1 className=' font-bold-font font-bold text-xl md:text-2xl'>How Talent Works</h1>
-            <a href="" className=' text-blue-800 font-semibold font-semibold-font flex items-center'>Learn More<ArrowRight size={16} /></a>
+            <h1 className=' font-bold-font font-bold text-lg md:text-2xl'>How Talent Works</h1>
+            <a href="" className=' text-blue-800 font-semibold font-semibold-font flex items-center text-sm md:text-lg'>Learn More<ArrowRight size={16} /></a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7  justify-center mt-8">
@@ -83,7 +83,7 @@ function Home() {
       </section>
 
       <section className="testimonial">
-        <div className='px-10 xl:px-20 mt-5 pb-5'>
+        <div className='px-5 xl:px-20 mt-5 pb-5'>
           <div className="grid grid-cols-1 lg:grid-cols-2 items-center justify-center">
             <div className="career grid grid-cols-12 bg-orange-200 h-fit px-5 pt-5 rounded-2xl">
               <div className="text col-span-12 md:col-span-6 h-fit">
@@ -112,7 +112,7 @@ function Home() {
       </section>
 
       <section className="subscribe bg-blue-300">
-        <div className='px-10 xl:px-20 py-8 mt-5'>
+        <div className='px-5 xl:px-20 py-8 mt-5'>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center justify-center h-fit rounded-2xl">
             <div className="text col-span-12 md:col-span-4 h-fit flex items-center gap-3">
               <Mail className='text-[#fea008]' size={48} />

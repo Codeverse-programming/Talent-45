@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom'
 function Footer() {
     return (
         <footer className="footer bg-[#020932]">
-            <div className='px-10 md:px-24 py-8'>
+            <div className='px-5 md:px-24 py-8'>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4">
                     {/* Logo */}
                     <div className=" text-white">

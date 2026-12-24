@@ -7,8 +7,8 @@ import Form from '../Form/Form'
 function Hero() {
   return (
     <div>
-      <section className="hero bg-cover bg-left md:bg-top bg-no-repeat h-full bg-linear-to-t from-black/80 to-transparent flex items-center px-10 xl:px-20 py-30 pb-20 md:py-44 " style={{ backgroundImage: `linear-gradient(to right, rgba(0, 0, 40, 0.85), transparent), url(${heroImage})` }}>
-        <div className="hero-text pt-10 md:pt-10 ">
+      <section className="hero bg-cover bg-left md:bg-top bg-no-repeat h-full bg-linear-to-t from-black/80 to-transparent flex items-center px-5 xl:px-20 py-30 pb-20 md:py-44 " style={{ backgroundImage: `linear-gradient(to right, rgba(0, 0, 40, 0.85), transparent), url(${heroImage})` }}>
+        <div className="hero-text md:pt-10 ">
           <h1 className=' text-5xl md:text-6xl font-bold font-black-font text-white leading-normal'>The Right Talent.</h1>
           <h1 className=' text-5xl md:text-6xl font-bold font-black-font text-white'>The Right Opportunity.</h1>
           <p className=' text-white font-regular-font font-normal pt-5  md:text-lg'>Connecting exceptional talent with <br /> organisations shaping the future of work.</p>

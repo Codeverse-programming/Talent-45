@@ -6,10 +6,10 @@ function Services() {
     return (
         <div className=' font-regular-font'>
             <section className="job-section bg-[#020932]">
-                <div className=" px-10 xl:px-20 py-10 mt-16">
+                <div className=" px-5 xl:px-20 py-10 mt-16">
                     <div className="heading flex justify-between mb-5">
-                        <h1 className=' font-bold-font font-bold text-xl md:text-3xl text-white'>Our Services</h1>
-                        <a href="" className=' font-semibold flex items-center text-white'>Explore All Services <ArrowRight size={16} /></a>
+                        <h1 className=' font-bold-font font-bold text-xl md:text-2xl text-white'>Our Services</h1>
+                        <a href="" className=' font-semibold flex items-center text-white text-sm md:text-lg'>Explore All Services <ArrowRight size={16} /></a>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-5">
                         <div className="job-offers bg-blue-100 p-5 h-fit rounded-lg shadow-md">

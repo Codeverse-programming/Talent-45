@@ -66,7 +66,7 @@ const Navbars = () => {
 
 
   return (
-    <header className="w-full bg-white shadow-2xl px-10 md:px-14 xl:px-0 py-4 fixed z-40">
+    <header className="w-full bg-white shadow-2xl px-5 md:px-14 xl:px-0 py-4 fixed z-40">
       <div className="flex items-center justify-between xl:justify-around">
 
         {/* Logo */}

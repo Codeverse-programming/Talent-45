@@ -37,7 +37,7 @@ function Testimonial() {
     const current = testimonials[active];
 
     return (
-        <section className="w-full px-4 py-16 md:px-5">
+        <section className="w-full py-16 md:px-5">
             <div className="relative  mx-auto max-w-6xl rounded-2xl bg-[#F4F6FC] px-6 py-10 shadow-lg md:px-12 md:py-12">
 
                 {/* Heading */}

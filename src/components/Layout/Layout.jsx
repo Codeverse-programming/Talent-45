@@ -14,9 +14,9 @@ function Layout() {
   return (
     <div>
       <section className="filter">
-        <div className='px-10 xl:px-20 my-10'>
+        <div className='px-5 xl:px-20 my-10'>
           <div className="grid grid-cols-12 gap-3">
-            <div className="job-type bg-white shadow-2xl col-span-3 w-full p-5 h-fit sticky top-24">
+            <div className="job-type bg-white shadow-2xl col-span-12 md:col-span-3 w-full p-5 h-fit md:sticky md:top-24">
               <h1 className=' font-sub-heading-font text-3xl pb-4'>Filter Jobs</h1>
               <div className="type">
                 <h3 className=' font-sub-heading-font pb-3'>Job Type</h3>
@@ -70,16 +70,16 @@ function Layout() {
                 </form>
               </div>
             </div>
-            <div className="jobs col-span-9 w-full p-5">
-              <div className="heading flex items-center justify-between mb-5">
-                <h3 className=' font-sub-heading-font text-xl'>Showing 1-6 of 120 jobs</h3>
+            <div className="jobs col-span-12 md:col-span-9 w-full md:p-5">
+              <div className="heading flex items-center mt-5 justify-between mb-5">
+                <h3 className=' font-sub-heading-font text-lg md:text-xl mt-5'>Showing 1-6 of 120 jobs</h3>
                 <select name="" id="" className=' bg-white p-1 w-fit border-2 border-gray-300 rounded-lg focus:border-2 focus:border-gray-300 outline-0 font-regular-font'>
                   <option value="" className=' font-regular-font'>Most Recent</option>
                 </select>
               </div>
               <div className="jobs">
                 {jobsData.map((job) => (
-                  <div key={job.id} className="flex items-center justify-between p-5 bg-white rounded-xl shadow-sm mb-4">
+                  <div key={job.id} className="flex flex-wrap md:flex-nowrap items-center justify-between p-5 bg-white rounded-xl shadow-sm mb-4">
 
                     <div className="flex items-center gap-4">
                       <div
@@ -108,7 +108,7 @@ function Layout() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-6">
+                    <div className="flex items-center gap-6 mt-5 md:mt-0">
                       <span className="text-gray-500 text-sm font-regular-font flex gap-3 items-center"> <Calendar /> {job.date}</span>
 
                       <Link to="/job-description">
