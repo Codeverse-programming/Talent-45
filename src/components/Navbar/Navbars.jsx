@@ -23,7 +23,7 @@ const Navbars = () => {
   const navLinks = [
     {
       name: "Home",
-      href: "/",
+      href: "/Talent-45",
     },
     {
       name: "Find Jobs",
@@ -127,15 +127,15 @@ const Navbars = () => {
         py-3 group-hover:block">
 
                     {link.dropdown.map((item, i) => (
-                      <a
+                      <Link
                         key={i}
-                        href={item.href}
+                        to={item.href}
                         className="block px-5 py-3 font-medium font-regular-font text-sm text-slate-700 transition-all duration-300
               hover:bg-blue-50 hover:text-blue-950
               hover:border-l-4 hover:border-[#feb908]"
                       >
                         {item.name}
-                      </a>
+                      </Link>
                     ))}
 
                   </div>
