@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import React from 'react'
+import React, { useState } from 'react'
 import jobLogo from '../../assets/images/job-logo.png'
 import jobLogo1 from '../../assets/images/job-logo1.png'
 import jobLogo2 from '../../assets/images/job-logo2.png'
@@ -7,11 +7,30 @@ import jobLogo3 from '../../assets/images/job-logo3.png'
 import { LineHeight, MapPinCheck } from 'lucide-react'
 import { Search, MapPin, Calendar, ArrowRight, UserRoundClockIcon } from "lucide-react";
 import '../Job/Job.css'
+import { useParams } from "react-router-dom";
+import { JobsApi } from './JobsApi'
 import { Link } from "react-router-dom";
 
 
 
 function Job() {
+    const { id } = useParams();
+
+    // Find the selected job using the ID in the URL
+    const job = JobsApi.find(
+        (item) => item.id === Number(id)
+    );
+
+    const [activeTab, setActiveTab] = useState("Job Description");
+
+    // Social sharing links
+    const shareUrl = window.location.href;
+
+    const shareLinks = {
+        linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`,
+        x: `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(job?.title || "Job Opportunity")}`,
+        facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`,
+    };
     return (
         <div className=' font-regular-font'>
             <section className="job-section">
@@ -20,7 +39,98 @@ function Job() {
                         <h1 className=' font-bold-font font-bold text-lg md:text-2xl'>Featured Job <br className=' sm:hidden' /> Opportunities</h1>
                         <Link to="/jobs" className=' text-blue-800 font-semibold flex items-center text-sm md:text-xl'>View All Jobs <ArrowRight size={16} /></Link>
                     </div>
+
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+
+                        {JobsApi.map((job, index) => (
+                            <div
+                                key={job.id}
+                                className="job-offers bg-white p-5 h-fit rounded-lg shadow-md relative"
+                                data-aos="fade-down"
+                                data-aos-duration="1000"
+                            >
+
+                                {/* Featured / Urgent Labels */}
+                                {index === 0 && (
+                                    <div className="featured bg-blue-600 w-fit h-fit absolute top-0 left-0 rounded-tl-xl rounded-br-xl">
+                                        <p className="text-white p-2 text-sm">Featured</p>
+                                    </div>
+                                )}
+
+                                {index === 1 && (
+                                    <div className="featured bg-[#fea008] w-fit h-fit absolute top-0 left-0 rounded-tl-xl rounded-br-xl">
+                                        <p className="text-white p-2 text-sm">Urgent</p>
+                                    </div>
+                                )}
+
+                                <div className="flex mt-8 gap-5">
+
+                                    {/* Job Logo */}
+                                    <div className="image">
+                                        <img
+                                            src={job.logo}
+                                            alt={`${job.company} Logo`}
+                                            className="w-16 h-16 rounded-lg object-contain"
+                                        />
+                                    </div>
+
+                                    {/* Job Information */}
+                                    <div className="job-heading items-center min-w-0">
+
+                                        <div className="job-title">
+                                            <h1 className="font-bold text-lg font-sub-heading-font">
+                                                {job.title}
+                                            </h1>
+
+                                            <p className="text-lg font-semibold font-sub-heading-font">
+                                                {job.company}
+                                            </p>
+                                        </div>
+
+                                        <div className="job-text mt-4">
+                                            <p className="flex items-center gap-2 text-sm pb-3">
+                                                <MapPin size={16} />
+                                                {job.location}
+                                            </p>
+
+                                            <p className="flex items-center gap-2 text-sm pb-3">
+                                                <UserRoundClockIcon size={16} />
+                                                {job.type} | {job.salary}
+                                            </p>
+
+                                            <p className="flex items-center gap-2 text-sm">
+                                                <Calendar size={16} />
+                                                {job.experience || "Experience not specified"}
+                                            </p>
+                                        </div>
+
+                                        <div className="deadline mt-4">
+                                            <p className="text-sm">
+                                                Deadline: {job.deadline}
+                                            </p>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                {/* Apply Button */}
+                                <div className="button text-center mt-3">
+                                    <Link
+                                        to={`/apply/${job.id}`}
+                                        className="block"
+                                    >
+                                        <button className="apply-btn w-full bg-[#feb908] rounded-md p-3 text-black font-semibold hover:bg-[#fea008] hover:transition-all hover:duration-500 hover:text-white cursor-pointer">
+                                            Apply Now
+                                        </button>
+                                    </Link>
+                                </div>
+
+                            </div>
+                        ))}
+
+                    </div>
+
+                    {/* <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
                         <div className="job-offers bg-white p-5 h-fit rounded-lg shadow-md relative" data-aos="fade-down" data-aos-duration="1000">
                             <div className="featured bg-blue-600 w-fit h-fit absolute top-0 left-0 rounded-tl-xl rounded-br-xl">
                                 <p className='text-white p-2 text-sm '>Featured</p>
@@ -46,9 +156,9 @@ function Job() {
                                 </div>
                             </div>
                             <div className="button text-center mt-3">
-                                <a href="">
+                                <Link to={`/apply/${job.id}`}>
                                     <button className="apply-btn w-full bg-[#feb908] rounded-md p-3 text-black font-semibold hover:bg-[#fea008] hover:transition-all hover:duration-500 hover:text-white cursor-pointer">Apply Now</button>
-                                </a>
+                                </Link>
                             </div>
                         </div>
                         <div className="bg-white p-5 rounded-lg shadow-md h-fit relative">
@@ -135,7 +245,7 @@ function Job() {
                                 </a>
                             </div>
                         </div>
-                    </div>
+                    </div> */}
                 </div>
             </section>
         </div>

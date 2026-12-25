@@ -136,10 +136,10 @@ function Home() {
               <div className="heading">
                 <h2 className=' text-black font-sub-heading-font pb-3'>Follow Us</h2>
                 <div className="icons text-black flex items-center gap-5">
-                  <FaLinkedin size={30} />
-                  <FaXTwitter size={30} />
-                  <FaFacebook size={30} />
-                  <FaInstagram size={30} />
+                  <FaLinkedin size={25} />
+                  <FaXTwitter size={25} />
+                  <FaFacebook size={25} />
+                  <FaInstagram size={25} />
                 </div>
               </div>
             </div>

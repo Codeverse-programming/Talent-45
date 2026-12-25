@@ -214,12 +214,12 @@ function JobDetails() {
                         <aside className="h-fit bg-white rounded-2xl shadow-sm border sticky top-10 border-slate-100 p-6 md:p-8">
 
                             {/* Apply Button */}
-                            <a
-                                href={`mailto:${job.applicationEmail || ""}?subject=${encodeURIComponent(`Application for ${job.title}`)}`}
+                            <Link
+                                to={`/apply/${job.id}`}
                                 className="block w-full text-center bg-[#feb908] font-regular-font hover:bg-[#e9a900] text-slate-950 font-bold text-lg py-5 rounded-xl transition duration-300"
                             >
                                 Apply Now
-                            </a>
+                            </Link>
 
                             {/* Deadline */}
                             <div className="mt-8">

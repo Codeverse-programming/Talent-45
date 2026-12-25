@@ -149,12 +149,12 @@ const Navbars = () => {
 
           {/* Login and Register */}
           <div className="flex items-center md:hidden gap-5">
-            <a
-              href="#login"
+            <Link
+              to="/login"
               className="whitespace-nowrap text-sm text-black font-sub-heading-font font-semibold flex items-center gap-2"
             >
               <User2 className=" text-[#feb908]" /> Login / Register
-            </a>
+            </Link>
 
             <a
               href="#post-vacancy"
