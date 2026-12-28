@@ -398,7 +398,7 @@ function AdminDashboard() {
 
     return (
       <div className="w-full overflow-x-auto">
-        <table className="w-full min-w-[700px] text-left">
+        <table className="w-full min-w-175 text-left">
           <thead className="bg-gray-50 text-xs uppercase text-gray-500">
             <tr>
               {columns.map((column) => (
@@ -1208,7 +1208,7 @@ function AdminDashboard() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[260px] flex-col bg-[#020932] text-white transition-transform duration-300 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-65 flex-col bg-[#020932] text-white transition-transform duration-300 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         } lg:translate-x-0`}
       >
@@ -1280,7 +1280,7 @@ function AdminDashboard() {
       </aside>
 
       {/* Main content */}
-      <main className="min-h-screen lg:ml-[260px]">
+      <main className="min-h-screen lg:ml-65">
         <header className="sticky top-0 z-30 flex min-h-20 items-center justify-between border-b border-gray-100 bg-white px-4 sm:px-7">
           <div className="flex min-w-0 items-center gap-3">
             <button

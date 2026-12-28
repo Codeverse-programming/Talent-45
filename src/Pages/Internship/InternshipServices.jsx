@@ -166,10 +166,10 @@ function InternshipServices() {
             <img
               src="/images/internship-hero.jpg"
               alt="Young professionals participating in an internship"
-              className="h-[350px] w-full rounded-2xl object-cover shadow-2xl md:h-[460px]"
+              className="h-87.5 w-full rounded-2xl object-cover shadow-2xl md:h-87.5"
             />
 
-            <div className="absolute -bottom-5 left-4 rounded-xl bg-white p-4 text-[#020932] shadow-xl sm:left-[-20px]">
+            <div className="absolute -bottom-5 left-4 rounded-xl bg-white p-4 text-[#020932] shadow-xl sm:-bg-conic-210left-5">
               <div className="flex items-center gap-3">
                 <div className="rounded-lg bg-yellow-100 p-3 text-yellow-700">
                   <BriefcaseBusiness size={23} />
@@ -324,7 +324,7 @@ function InternshipServices() {
             <img
               src="/images/internship-placement.jpg"
               alt="Professional internship placement support"
-              className="h-[350px] w-full rounded-2xl object-cover md:h-[430px]"
+              className="h-87.5 w-full rounded-2xl object-cover md:h-87.5"
             />
           </div>
 
@@ -514,7 +514,7 @@ function InternshipServices() {
 
       {/* PLACEMENT REGISTRATION MODAL */}
       {showPlacementForm && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-black/60 p-4">
+        <div className="fixed inset-0 z-100 flex items-center justify-center overflow-y-auto bg-black/60 p-4">
           <div className="my-8 w-full max-w-xl rounded-2xl bg-white p-6 text-[#020932] shadow-2xl md:p-8">
             <div className="flex items-center justify-between">
               <div>
