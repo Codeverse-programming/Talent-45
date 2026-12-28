@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { useParams} from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { apiJob } from "./ApiJob";
 import {
     ArrowLeft,
@@ -14,6 +15,8 @@ import Navbars from "../../components/Navbar/Navbars";
 const tabs = ["Job Description", "Requirements", "Benefits"];
 
 function JobDetails() {
+    const navigate = useNavigate();
+
     const { id } = useParams();
 
     // Find the selected job using the ID in the URL
@@ -127,6 +130,7 @@ function JobDetails() {
         }
     };
 
+
     return (
         <section>
             <Navbars />
@@ -135,6 +139,9 @@ function JobDetails() {
                 <div className=" px-6 lg:max-w-8xl mx-auto xl:px-20">
 
                     {/* Back to Jobs */}
+                    {/* <button onClick={() => navigate(-1)} className="inline-flex items-center gap-3 text-slate-700 font-semibold hover:text-blue-700 transition mb-10 font-regular-font">
+                        Back to Jobs
+                        </button> */}
                     <Link
                         to="/jobs"
                         className="inline-flex items-center gap-3 text-slate-700 font-semibold hover:text-blue-700 transition mb-10 font-regular-font"
@@ -193,8 +200,8 @@ function JobDetails() {
                                         key={tab}
                                         onClick={() => setActiveTab(tab)}
                                         className={`whitespace-nowrap pb-4 font-semibold font-regular-font text-base md:text-lg transition-all border-b-4 ${activeTab === tab
-                                                ? "text-blue-900 border-blue-700"
-                                                : "text-slate-500 border-transparent hover:text-blue-800"
+                                            ? "text-blue-900 border-blue-700"
+                                            : "text-slate-500 border-transparent hover:text-blue-800"
                                             }`}
                                     >
                                         {tab}

@@ -6,6 +6,7 @@ import Job from '../../components/Job/Job'
 import Services from '../../components/Services/Services'
 import hireImage from '../../assets/images/skyscraper.jpg'
 import { Search, MapPin, Calendar, ArrowRight, UserRoundClockIcon, Handshake, CheckCheck, Check, Mail, BoxesLinkedIcon } from "lucide-react";
+import { useLayoutEffect } from "react";
 import Testimonial from '../../components/Testimonial/Testimonial'
 import careerImage from "../../assets/images/career.png"
 import { FaLinkedin } from "react-icons/fa6";
@@ -15,6 +16,50 @@ import { FaInstagram } from "react-icons/fa";
 import Footer from '../../components/Footer/Footer'
 
 function Home() {
+  useLayoutEffect(() => {
+  // Get the previously saved scroll position
+  const savedPosition = sessionStorage.getItem(
+    "talent45_home_scroll"
+  );
+
+  // Restore the previous position
+  if (savedPosition !== null) {
+    requestAnimationFrame(() => {
+      window.scrollTo({
+        top: Number(savedPosition),
+        behavior: "instant",
+      });
+    });
+  }
+
+  // Save the current scroll position
+  const saveScrollPosition = () => {
+    sessionStorage.setItem(
+      "talent45_home_scroll",
+      window.scrollY.toString()
+    );
+  };
+
+  window.addEventListener("scroll", saveScrollPosition, {
+    passive: true,
+  });
+
+  window.addEventListener("pagehide", saveScrollPosition);
+
+  return () => {
+    saveScrollPosition();
+
+    window.removeEventListener(
+      "scroll",
+      saveScrollPosition
+    );
+
+    window.removeEventListener(
+      "pagehide",
+      saveScrollPosition
+    );
+  };
+}, []);
   return (
     <div>
       <Navbars />

@@ -6,6 +6,8 @@ import ApplicationForm from "./Pages/Apply/Apply"
 import Login from "./Pages/Auth/Login/Login"
 import Register from "./Pages/Auth/Register/Register"
 import ApplicantDashboard from "./Pages/ApplicantDashboard/ApplicantDashoard"
+import EmployerPortal from "./Pages/Employer/EmployerPortal"
+import AdminDashboard from "./Pages/Admin/AdminDashboard"
 
 function App() {
   return (
@@ -18,6 +20,9 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/dashboard" element={<ApplicantDashboard />} />
+        <Route path="/employer" element={<EmployerPortal />} />
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/internship-services" element={<AdminDashboard />} />
       </Routes>
     </HashRouter>
   )

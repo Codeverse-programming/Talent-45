@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -9,15 +9,15 @@ import {
   Bookmark,
   Bell,
   GraduationCap,
-//   Settings,
+  Settings,
   LogOut,
   MapPin,
-//   Calendar,
-//   Search,
+  //   Calendar,
+  //   Search,
   Menu,
   X,
   Upload,
-//   Eye,
+  //   Eye,
   Trash2,
   CheckCircle,
   Clock,
@@ -27,7 +27,12 @@ import {
 import { JobsApi } from "../../components/Job/JobsApi";
 
 function ApplicantDashboard() {
-  const [activeTab, setActiveTab] = useState("Overview");
+  const [activeTab, setActiveTab] = useState(() => {
+    return localStorage.getItem("talent45_activeTab") || "Overview";
+  });
+  useEffect(() => {
+    localStorage.setItem("talent45_activeTab", activeTab);
+  }, [activeTab]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const [profile, setProfile] = useState({
@@ -165,10 +170,10 @@ function ApplicantDashboard() {
           </div>
 
           <div>
-            <h3 className="font-bold text-[#102a56]">
+            <h3 className="font-bold text-[#020932] font-sub-heading-font">
               {job.title}
             </h3>
-            <p className="text-sm text-gray-500">{job.company}</p>
+            <p className="text-sm text-gray-500 font-regular-font">{job.company}</p>
           </div>
         </div>
 
@@ -186,22 +191,22 @@ function ApplicantDashboard() {
       </div>
 
       <div className="flex flex-wrap gap-4 text-sm text-gray-500 mt-5">
-        <span className="flex items-center gap-1">
+        <span className="flex items-center gap-1 font-regular-font">
           <MapPin size={15} /> {job.location}
         </span>
-        <span className="flex items-center gap-1">
+        <span className="flex items-center gap-1 font-regular-font">
           <BriefcaseBusiness size={15} /> {job.type}
         </span>
       </div>
 
       <div className="flex justify-between items-center mt-5 pt-4 border-t">
-        <span className="text-sm font-semibold text-[#102a56]">
+        <span className="text-sm font-semibold text-[#020932] font-regular-font">
           {job.salary}
         </span>
 
         <Link
           to={`/jobs/${job.id}`}
-          className="text-sm font-semibold text-[#102a56] hover:text-[#feb908]"
+          className="text-sm font-semibold text-[#020932] hover:text-[#feb908] font-regular-font"
         >
           View Details <ChevronRight size={15} className="inline" />
         </Link>
@@ -210,42 +215,64 @@ function ApplicantDashboard() {
   );
 
   const renderApplications = () => (
-    <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-      <div className="p-5 border-b">
-        <h2 className="font-bold text-[#102a56] text-lg">
+
+    <div className="bg-white rounded-xl border border-gray-100 overflow-hidden w-full">
+
+      {/* Table Heading */}
+      <div className="p-4 sm:p-5 border-b">
+        <h2 className="font-bold text-[#020932] text-lg font-sub-heading-font">
           Application History
         </h2>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-gray-500 mt-1 font-regular-font">
           Track the progress of your job applications.
         </p>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-left min-w-[650px]">
-          <thead className="bg-gray-50 text-sm text-gray-500">
+      {/* Responsive Table */}
+      <div className="w-full overflow-x-auto">
+        <table className="w-full min-w-162.5 text-left border-collapse">
+
+          <thead className="bg-gray-50 text-sm">
             <tr>
-              <th className="p-4">Job Position</th>
-              <th className="p-4">Company</th>
-              <th className="p-4">Date Applied</th>
-              <th className="p-4">Status</th>
+              <th className="px-4 sm:px-5 py-4 text-sm sm:text-base font-regular-font font-semibold text-gray-500 whitespace-nowrap">
+                Job Position
+              </th>
+
+              <th className="px-4 sm:px-5 py-4 text-sm sm:text-base font-regular-font font-semibold text-gray-500 whitespace-nowrap">
+                Company
+              </th>
+
+              <th className="px-4 sm:px-5 py-4 text-sm sm:text-base font-regular-font font-semibold text-gray-500 whitespace-nowrap">
+                Date Applied
+              </th>
+
+              <th className="px-4 sm:px-5 py-4 text-sm sm:text-base font-regular-font font-semibold text-gray-500 whitespace-nowrap">
+                Status
+              </th>
             </tr>
           </thead>
 
           <tbody>
             {applications.map((application) => (
-              <tr key={application.id} className="border-t text-sm">
-                <td className="p-4 font-semibold text-[#102a56]">
+              <tr
+                key={application.id}
+                className="border-t border-gray-100 text-sm hover:bg-gray-50 transition-colors"
+              >
+                <td className="px-4 sm:px-5 py-4 font-semibold text-[#020932] font-regular-font whitespace-nowrap">
                   {application.jobTitle}
                 </td>
-                <td className="p-4 text-gray-600">
+
+                <td className="px-4 sm:px-5 py-4 text-gray-600 font-regular-font whitespace-nowrap">
                   {application.company}
                 </td>
-                <td className="p-4 text-gray-600">
+
+                <td className="px-4 sm:px-5 py-4 text-gray-600 font-regular-font whitespace-nowrap">
                   {application.date}
                 </td>
-                <td className="p-4">
+
+                <td className="px-4 sm:px-5 py-4 whitespace-nowrap">
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-semibold ${getStatusStyle(application.status)}`}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold font-regular-font ${getStatusStyle(application.status)}`}
                   >
                     {application.status}
                   </span>
@@ -253,15 +280,19 @@ function ApplicantDashboard() {
               </tr>
             ))}
           </tbody>
+
         </table>
+
+        {/* Empty State */}
+        {applications.length === 0 && (
+          <p className="p-6 text-gray-500 text-sm font-regular-font">
+            You haven't applied for any jobs yet.
+          </p>
+        )}
       </div>
 
-      {applications.length === 0 && (
-        <p className="p-6 text-gray-500 text-sm">
-          You haven't applied for any jobs yet.
-        </p>
-      )}
     </div>
+
   );
 
   const renderContent = () => {
@@ -269,7 +300,7 @@ function ApplicantDashboard() {
       case "My Profile":
         return (
           <div className="bg-white rounded-xl p-6 border border-gray-100">
-            <h2 className="text-lg font-bold text-[#102a56] mb-6">
+            <h2 className="text-lg font-bold font-sub-heading-font text-[#020932] mb-6">
               Manage Your Profile
             </h2>
 
@@ -288,7 +319,7 @@ function ApplicantDashboard() {
                 ["profession", "Professional Title"],
               ].map(([name, label]) => (
                 <div key={name}>
-                  <label className="block text-sm font-semibold mb-2 text-gray-700">
+                  <label className="block text-sm font-semibold mb-2 text-gray-700 font-regular-font">
                     {label}
                   </label>
                   <input
@@ -296,13 +327,13 @@ function ApplicantDashboard() {
                     value={profile[name]}
                     onChange={handleProfileChange}
                     required
-                    className="w-full border border-gray-200 rounded-lg px-4 py-3 outline-none focus:border-[#feb908]"
+                    className="w-full border border-gray-200 rounded-lg px-4 py-3 font-regular-font text-sm outline-none focus:border-[#feb908]"
                   />
                 </div>
               ))}
 
               <div className="md:col-span-2">
-                <label className="block text-sm font-semibold mb-2 text-gray-700">
+                <label className="block text-sm font-semibold mb-2 text-gray-700 font-sub-heading-font">
                   About Me
                 </label>
                 <textarea
@@ -310,11 +341,11 @@ function ApplicantDashboard() {
                   value={profile.about}
                   onChange={handleProfileChange}
                   rows="4"
-                  className="w-full border border-gray-200 rounded-lg px-4 py-3 outline-none focus:border-[#feb908]"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm outline-none focus:border-[#feb908] font-regular-font"
                 />
               </div>
 
-              <button className="bg-[#102a56] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#feb908] hover:text-[#102a56] w-fit">
+              <button className="bg-[#020932] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#feb908] transition-all duration-500 hover:text-[#020932] w-fit">
                 Save Changes
               </button>
             </form>
@@ -324,22 +355,22 @@ function ApplicantDashboard() {
       case "My CV":
         return (
           <div className="bg-white rounded-xl p-6 border border-gray-100">
-            <h2 className="text-lg font-bold text-[#102a56]">
+            <h2 className="text-lg font-bold font-sub-heading-font text-[#020932]">
               CV / Resume Management
             </h2>
-            <p className="text-sm text-gray-500 mt-2 mb-6">
+            <p className="text-sm text-gray-500 mt-2 font-regular-font mb-6">
               Upload your latest CV to make applying for jobs easier.
             </p>
 
             <label className="border-2 border-dashed border-gray-300 rounded-xl p-10 flex flex-col items-center text-center cursor-pointer hover:border-[#feb908] transition">
-              <Upload size={35} className="text-[#102a56] mb-3" />
-              <h3 className="font-semibold text-[#102a56]">
+              <Upload size={35} className="text-[#020932] mb-3" />
+              <h3 className="font-semibold text-[#020932] font-sub-heading-font">
                 Upload your CV
               </h3>
-              <p className="text-sm text-gray-500 mt-2">
+              <p className="text-sm text-gray-500 mt-2 font-regular-font">
                 PDF, DOC or DOCX (Maximum 5MB)
               </p>
-              <span className="mt-4 bg-[#102a56] text-white px-5 py-2 rounded-lg text-sm">
+              <span className="mt-4 bg-[#102a56] text-white px-5 py-2 rounded-lg text-sm font-regular-font">
                 Choose File
               </span>
 
@@ -379,16 +410,16 @@ function ApplicantDashboard() {
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div>
-                <h2 className="text-lg font-bold text-[#102a56]">
+                <h2 className="text-lg font-bold text-[#020932] font-sub-heading-font">
                   Available Vacancies
                 </h2>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-gray-500 font-regular-font">
                   Explore opportunities that match your skills.
                 </p>
               </div>
               <Link
                 to="/jobs"
-                className="text-sm font-semibold text-[#102a56]"
+                className="text-sm font-semibold font-regular-font text-[#020932]"
               >
                 View All Jobs →
               </Link>
@@ -406,7 +437,7 @@ function ApplicantDashboard() {
       case "Saved Jobs":
         return (
           <div>
-            <h2 className="text-lg font-bold text-[#102a56] mb-5">
+            <h2 className="text-lg font-semibold font-regular-font text-[#102a56] mb-5">
               Your Saved Jobs
             </h2>
 
@@ -417,10 +448,10 @@ function ApplicantDashboard() {
             ) : (
               <div className="bg-white rounded-xl p-10 text-center">
                 <Bookmark size={35} className="mx-auto text-gray-300" />
-                <p className="font-semibold mt-3 text-[#102a56]">
+                <p className="font-semibold mt-3 text-[#102a56] font-sub-heading-font">
                   No saved jobs yet
                 </p>
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-gray-500 mt-1 font-regular-font">
                   Browse available jobs and save the ones you like.
                 </p>
               </div>
@@ -431,17 +462,17 @@ function ApplicantDashboard() {
       case "Job Alerts":
         return (
           <div className="bg-white rounded-xl p-6 border border-gray-100">
-            <h2 className="text-lg font-bold text-[#102a56]">
+            <h2 className="text-lg font-bold font-sub-heading-font text-[#020932]">
               Job Alert Preferences
             </h2>
-            <p className="text-sm text-gray-500 mt-2 mb-6">
+            <p className="text-sm text-gray-500 mt-2 mb-6 font-regular-font">
               Choose the opportunities you want to receive updates about.
             </p>
 
             <label className="flex items-center justify-between py-4 border-b">
               <div>
-                <p className="font-semibold text-sm">Enable Job Alerts</p>
-                <p className="text-xs text-gray-500">
+                <p className="font-semibold text-sm font-sub-heading-font">Enable Job Alerts</p>
+                <p className="text-xs text-gray-500 font-regular-font">
                   Receive notifications about matching vacancies.
                 </p>
               </div>
@@ -459,7 +490,7 @@ function ApplicantDashboard() {
             </label>
 
             <label className="flex items-center justify-between py-4 border-b">
-              <span className="text-sm font-semibold">Email Notifications</span>
+              <span className="text-sm font-semibold font-sub-heading-font">Email Notifications</span>
               <input
                 type="checkbox"
                 checked={jobAlerts.email}
@@ -474,7 +505,7 @@ function ApplicantDashboard() {
             </label>
 
             <div className="mt-5">
-              <label className="block text-sm font-semibold mb-2">
+              <label className="block text-sm font-sub-heading-font font-semibold mb-2">
                 Preferred Job Role
               </label>
               <input
@@ -485,12 +516,12 @@ function ApplicantDashboard() {
                     preferredRole: e.target.value,
                   })
                 }
-                className="w-full border rounded-lg px-4 py-3 outline-none focus:border-[#feb908]"
+                className="w-full border rounded-lg px-4 py-3 outline-none focus:border-[#feb908] font-regular-font text-sm"
               />
             </div>
 
             <div className="mt-5">
-              <label className="block text-sm font-semibold mb-2">
+              <label className="block text-sm font-sub-heading-font font-semibold mb-2">
                 Preferred Location
               </label>
               <input
@@ -501,13 +532,13 @@ function ApplicantDashboard() {
                     location: e.target.value,
                   })
                 }
-                className="w-full border rounded-lg px-4 py-3 outline-none focus:border-[#feb908]"
+                className="w-full border rounded-lg px-4 py-3 outline-none focus:border-[#feb908] font-regular-font text-sm"
               />
             </div>
 
             <button
               onClick={() => alert("Job alert preferences updated in this demo.")}
-              className="mt-6 bg-[#102a56] text-white px-6 py-3 rounded-lg font-semibold"
+              className="mt-6 bg-[#020932] text-white px-6 py-3 rounded-lg font-semibold font-regular-font"
             >
               Save Preferences
             </button>
@@ -517,10 +548,10 @@ function ApplicantDashboard() {
       case "Career Readiness":
         return (
           <div>
-            <h2 className="text-lg font-bold text-[#102a56] mb-2">
+            <h2 className="text-lg font-sub-heading-font font-bold text-[#102a56] mb-2">
               Career Readiness Centre
             </h2>
-            <p className="text-sm text-gray-500 mb-6">
+            <p className="text-sm text-gray-500 font-regular-font mb-6">
               Build your skills and prepare for your next career opportunity.
             </p>
 
@@ -548,17 +579,17 @@ function ApplicantDashboard() {
                   className="bg-white border rounded-xl p-6"
                 >
                   <GraduationCap size={28} className="text-[#feb908]" />
-                  <h3 className="font-bold text-[#102a56] mt-4">
+                  <h3 className="font-bold font-sub-heading-font text-[#102a56] mt-4">
                     {service.title}
                   </h3>
-                  <p className="text-sm text-gray-500 mt-2">
+                  <p className="text-sm text-gray-500 font-regular-font mt-2">
                     {service.description}
                   </p>
                   <button
                     onClick={() =>
                       alert(`${service.title} service coming soon.`)
                     }
-                    className="text-sm font-semibold text-[#102a56] mt-5"
+                    className="text-sm font-sub-heading-font font-semibold text-[#102a56] mt-5"
                   >
                     Explore Service →
                   </button>
@@ -573,10 +604,10 @@ function ApplicantDashboard() {
           <div>
             {/* Dashboard Overview */}
             <div className="mb-7">
-              <h2 className="text-xl font-bold text-[#102a56]">
+              <h2 className="text-xl font-bold font-sub-heading-font text-[#020932]">
                 Welcome back, {profile.fullName.split(" ")[0]}!
               </h2>
-              <p className="text-sm text-gray-500 mt-1">
+              <p className="text-sm text-gray-500 font-regular-font mt-1">
                 Here's what's happening with your job search.
               </p>
             </div>
@@ -619,54 +650,69 @@ function ApplicantDashboard() {
                   <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${item.color}`}>
                     <item.icon size={21} />
                   </div>
-                  <h3 className="text-2xl font-bold text-[#102a56] mt-4">
+                  <h3 className="text-2xl font-bold text-[#102a56] mt-4 font-sub-heading-font">
                     {item.value}
                   </h3>
-                  <p className="text-xs text-gray-500 mt-1">{item.label}</p>
+                  <p className="text-xs text-gray-500 font-regular-font mt-1">{item.label}</p>
                 </div>
               ))}
             </div>
 
-            <div className="grid xl:grid-cols-3 gap-6 mb-7">
-              <div className="xl:col-span-2">
+
+            <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-7 items-stretch">
+
+              {/* Recent Applications */}
+              <div className="xl:col-span-2 min-w-0">
+
                 <div className="flex justify-between items-center mb-4">
-                  <h3 className="font-bold text-[#102a56]">
+                  <h3 className="font-bold font-sub-heading-font text-[#102a56]">
                     Recent Applications
                   </h3>
+
                   <button
                     onClick={() => setActiveTab("My Applications")}
-                    className="text-sm text-[#102a56] font-semibold"
+                    className="text-sm text-[#102a56] font-regular-font font-semibold hover:text-[#feb908] transition-colors"
                   >
                     View All
                   </button>
                 </div>
+
                 {renderApplications()}
+
               </div>
 
-              <div className="bg-[#102a56] rounded-xl p-6 text-white">
+              {/* Complete Your Profile */}
+              <div className="bg-[#020932] w-full h-full rounded-xl p-5 sm:p-6 text-white flex flex-col">
+
                 <FileText size={32} className="text-[#feb908]" />
-                <h3 className="font-bold text-lg mt-5">
+
+                <h3 className="font-bold text-lg font-sub-heading-font mt-5">
                   Complete Your Profile
                 </h3>
-                <p className="text-sm text-blue-100 mt-2">
+
+                <p className="text-sm text-blue-100 font-regular-font mt-2 leading-6">
                   Keep your professional information and CV updated to improve your job search.
                 </p>
+
                 <button
                   onClick={() => setActiveTab("My Profile")}
-                  className="mt-6 bg-[#feb908] text-[#102a56] px-5 py-3 rounded-lg font-semibold text-sm"
+                  className="mt-6 bg-[#feb908] hover:bg-[#fea008] font-regular-font text-[#102a56] px-5 py-3 rounded-lg font-semibold text-sm transition-colors w-fit"
                 >
                   Update Profile
                 </button>
+
               </div>
+
             </div>
 
+
             <div className="flex justify-between items-center mb-4">
-              <h3 className="font-bold text-[#102a56]">
+              <h3 className="font-bold font-sub-heading-font text-[#102a56]">
                 Recommended Jobs
               </h3>
               <button
                 onClick={() => setActiveTab("Browse Jobs")}
-                className="text-sm text-[#102a56] font-semibold"
+                className="text-sm text-[#020932] font-regular-font font-semibold"
               >
                 Browse All
               </button>
@@ -693,14 +739,26 @@ function ApplicantDashboard() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 w-64 h-screen bg-[#102a56] text-white flex flex-col transition-transform duration-300 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
-        }`}
+        className={`fixed lg:sticky top-0 left-0 z-50 w-64 h-screen bg-[#020932] text-white flex flex-col transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
+          }`}
       >
-        <div className="px-6 py-7 flex justify-between items-center">
-          <Link to="/" className="text-2xl font-bold">
-            Talent<span className="text-[#feb908]">45</span>
-          </Link>
+        <div className="">
+          {/* Logo */}
+          <div className="h-20 px-6 flex items-center justify-between border-b border-white/10">
+            <div>
+              <h2 className="text-2xl font-bold font-regular-font">
+                Talent<span className="text-[#feb908]">45</span>
+              </h2>
+              <p className="text-xs text-blue-200 font-regular-font">Applicant Portal</p>
+            </div>
+
+            <button
+              onClick={() => setSidebarOpen(false)}
+              className="lg:hidden"
+            >
+              <X size={22} />
+            </button>
+          </div>
 
           <button
             className="lg:hidden"
@@ -709,20 +767,33 @@ function ApplicantDashboard() {
             <X />
           </button>
         </div>
-
-        <div className="px-6 pb-6 border-b border-white/10">
-          <div className="w-14 h-14 bg-[#feb908] rounded-full flex items-center justify-center text-[#102a56] text-xl font-bold">
-            {profile.fullName.charAt(0)}
+        <div className="px-5 py-6">
+          <div className="bg-white/10 rounded-xl p-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-[#feb908] text-[#102a56] flex items-center justify-center font-sub-heading-font font-bold">
+                {profile.fullName.charAt(0)}
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold font-regular-font truncate">
+                  {profile.fullName}
+                </p>
+                <p className="text-xs font-regular-font text-blue-200">
+                  {profile.profession}
+                </p>
+              </div>
+            </div>
           </div>
-          <h3 className="font-semibold mt-3">{profile.fullName}</h3>
-          <p className="text-xs text-blue-200">{profile.profession}</p>
         </div>
 
-        <nav className="flex-1 px-4 py-6 overflow-y-auto">
-          <p className="text-xs uppercase tracking-wider text-blue-300 px-3 mb-4">
-            Applicant Menu
-          </p>
+        {/* <div className="px-6 pb-6 border-b text-center border-white/10">
+          <div className="w-14 mx-auto h-14 bg-[#feb908] rounded-full flex items-center justify-center text-[#020932] text-xl font-bold font-sub-heading-font">
+            {profile.fullName.charAt(0)}
+          </div>
+          <h3 className="font-semibold mt-3 font-sub-heading-font">{profile.fullName}</h3>
+          <p className="text-xs text-blue-200 font-regular-font">{profile.profession}</p>
+        </div> */}
 
+        <nav className="flex-1 px-4 overflow-y-auto">
           {menuItems.map((item) => {
             const Icon = item.icon;
 
@@ -733,11 +804,10 @@ function ApplicantDashboard() {
                   setActiveTab(item.name);
                   setSidebarOpen(false);
                 }}
-                className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg mb-1 text-sm transition ${
-                  activeTab === item.name
-                    ? "bg-[#feb908] text-[#102a56] font-bold"
-                    : "text-blue-100 hover:bg-white/10"
-                }`}
+                className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg mb-1 text-sm transition font-sub-heading-font ${activeTab === item.name
+                  ? "bg-[#feb908] text-[#020932] font-bold"
+                  : "text-blue-100 hover:bg-white/10"
+                  }`}
               >
                 <Icon size={19} />
                 {item.name}
@@ -747,12 +817,16 @@ function ApplicantDashboard() {
         </nav>
 
         <div className="p-4 border-t border-white/10">
-          <Link
-            to="/"
-            className="flex items-center gap-3 px-3 py-3 text-sm text-blue-100 hover:text-[#feb908]"
-          >
-            <LogOut size={19} />
-            Back to Website
+          <button className="flex items-center gap-3 text-sm font-regular-font text-blue-100 hover:text-[#feb908] px-4 py-3">
+            <Settings size={19} />
+            Settings
+          </button>
+
+          <Link to="/">
+            <button className="flex items-center font-regular-font gap-3 text-sm text-blue-100 hover:text-red-300 px-4 py-3">
+              <LogOut size={19} />
+              Logout
+            </button>
           </Link>
         </div>
       </aside>
@@ -771,10 +845,10 @@ function ApplicantDashboard() {
             </button>
 
             <div>
-              <h1 className="font-bold text-[#102a56] text-lg">
+              <h1 className="font-bold text-[#102a56] font-sub-heading-font text-lg">
                 {activeTab}
               </h1>
-              <p className="text-xs text-gray-500 hidden sm:block">
+              <p className="text-xs text-gray-500 hidden font-regular-font sm:block">
                 Applicant Dashboard
               </p>
             </div>
