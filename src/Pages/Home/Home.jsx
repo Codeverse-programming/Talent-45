@@ -93,7 +93,7 @@ function Home() {
         <div className="px-5 pt-16 md:px-10 xl:px-20 xl:pt-20">
 
           {/* SECTION HEADING */}
-          <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-aos="fade-down" data-aos-duration="1000">
             <div>
               <p className="mb-3 text-xs font-bold uppercase tracking-[3px] text-blue-700">
                 Simple Process
@@ -122,7 +122,7 @@ function Home() {
           </div>
 
           {/* STEPS */}
-          <div className="relative">
+          <div className="relative" data-aos="zoom-in" data-aos-duration="1000">
             {/* CONNECTING LINE - DESKTOP */}
             <div className="absolute left-[12%] right-[12%] top-9.5 hidden h-0.5] bg-blue-200 lg:block">
               <div className="h-full w-full bg-linear-to-r from-blue-800 via-blue-400 to-blue-800" />
@@ -244,7 +244,7 @@ function Home() {
       <section className="testimonial">
         <div className='px-5 xl:px-20 pb-5'>
           <div className="grid grid-cols-1 lg:grid-cols-2 items-center justify-center">
-            <div className="career grid grid-cols-12 bg-orange-200 h-fit px-5 pt-5 rounded-2xl">
+            <div className="career grid grid-cols-12 bg-orange-200 h-fit px-5 pt-5 rounded-2xl"data-aos="fade-down" data-aos-duration="1000">
               <div className="text col-span-12 md:col-span-6 h-fit">
                 <h1 className=' font-sub-heading-font text-2xl xl:text-3xl'>Career Development</h1>
                 <p className=' font-regular-font text-xs xl:text-sm py-3'>Grow your skills and advance your career with our career development services.</p>

@@ -35,7 +35,7 @@ function HeroSection() {
         <div className="relative mx-auto grid min-h-162.5 max-w-360 gap-12 px-5 py-16 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:px-10 lg:py-20">
 
           {/* LEFT CONTENT */}
-          <div className="relative z-10">
+          <div className="relative z-10" data-aos="fade-right" data-aos-duration="1000">
 
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#feb908]/30 bg-[#feb908]/10 px-4 py-2">
               <Sparkles size={15} className="text-[#feb908]" />
@@ -143,7 +143,7 @@ function HeroSection() {
           </div>
 
           {/* RIGHT IMAGE */}
-          <div className="relative mx-auto w-full max-w-145 lg:ml-auto">
+          <div className="relative mx-auto w-full max-w-145 lg:ml-auto" data-aos="fade-left"  data-aos-duration="1000">
 
             <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#10245a] p-2 shadow-2xl shadow-black/30">
               <img

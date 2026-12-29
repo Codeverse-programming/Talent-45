@@ -34,7 +34,7 @@ function Job() {
     };
     return (
         <div className=' font-regular-font'>
-            <section className="job-section">
+            <section className="job-section" data-aos="fade-up" data-aos-duration="1000">
                 <div className=" px-5 xl:px-20 mt-10">
                     <div className="heading flex items-center justify-between mb-5">
                         <h1 className=' font-bold-font font-bold text-sm sm:text-lg md:text-2xl'>Featured Job <br className=' sm:hidden' /> Opportunities</h1>
@@ -49,8 +49,6 @@ function Job() {
                             <div
                                 key={job.id}
                                 className="job-offers bg-white p-5 h-fit rounded-lg shadow-md relative"
-                                data-aos="fade-down"
-                                data-aos-duration="1000"
                             >
 
                                 {/* Featured / Urgent Labels */}

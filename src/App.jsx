@@ -19,11 +19,15 @@ import InternshipDetails from "./Pages/InternshipDetails/InternshipDetails"
 import InternshipApplication from "./Pages/InternshipApplication/InternshipApplication"
 import BackToTop from "./components/BackToTop/BackToTop"
 import { ThemeProvider } from "./Context/ThemeContext"
+import Preloader from "./components/PreLoader/PreLoader"
+import ScrollAnimations from "./components/ScrollAnimation/ScrollAnimation"
 
 function App() {
   return (
     <ThemeProvider>
       <HashRouter>
+        <Preloader />
+        <ScrollAnimations />
         <BackToTop />
         <Routes>
           <Route path="/" element={<Home />} />

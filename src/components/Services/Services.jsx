@@ -8,13 +8,13 @@ function Services() {
         <div className=' font-regular-font'>
             <section className="job-section bg-[#020932]">
                 <div className=" px-5 xl:px-20 py-10 mt-16">
-                    <div className="heading flex items-center justify-between mb-5">
+                    <div className="heading flex items-center justify-between mb-5" data-aos="fade-up" data-aos-duration="1000">
                         <h1 className=' font-bold-font font-bold text-sm sm:text-xl md:text-2xl text-white'>Our Services</h1>
                         <Link to="/services" className="whitespace-nowrap rounded-sm bg-[#feb908] px-5 py-3 font-semibold font-semibold-font text-black text-xs md:text-sm hover:bg-[#fea008] hover:transition-all hover:duration-500 hover:text-white">
                             <button className='flex items-center'>Explore All Services <ArrowRight size={16} /></button>
                         </Link>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-5">
+                    <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-5" data-aos="zoom-in" data-aos-duration="1000">
                         <div className="job-offers bg-white p-5 h-fit rounded-lg shadow-md">
                             <div className=" bg-[#feb908] p-3 w-fit rounded-md">
                                 <UserGroup size={48} />
