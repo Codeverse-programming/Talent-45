@@ -981,7 +981,7 @@ function EmployerPortal() {
       >
         <div className="h-20 px-6 flex items-center justify-between border-b border-white/10">
           <div>
-            <h2 className="text-2xl font-bold font-sub-heading-font">
+            <h2 className="text-2xl font-bold font-regular-font">
               Talent<span className="text-[#feb908]">45</span>
             </h2>
             <p className="text-xs text-blue-200">Employer Portal</p>

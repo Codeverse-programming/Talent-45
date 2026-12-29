@@ -10,6 +10,7 @@ import '../Job/Job.css'
 import { useParams } from "react-router-dom";
 import { JobsApi } from './JobsApi'
 import { Link } from "react-router-dom";
+import { jobsData } from '../Layout/JobsData'
 
 
 
@@ -37,12 +38,14 @@ function Job() {
                 <div className=" px-5 xl:px-20 mt-10">
                     <div className="heading flex justify-between mb-5">
                         <h1 className=' font-bold-font font-bold text-lg md:text-2xl'>Featured Job <br className=' sm:hidden' /> Opportunities</h1>
-                        <Link to="/jobs" className=' text-blue-800 font-semibold flex items-center text-sm md:text-xl'>View All Jobs <ArrowRight size={16} /></Link>
+                        <Link to="/jobs" className="whitespace-nowrap rounded-sm bg-[#020932] px-5 py-3 font-semibold font-semibold-font text-white hover:bg-blue-700 hover:transition-all hover:duration-500 hover:text-white">
+                            <button className='flex items-center'>View All Jobs<ArrowRight size={16} /></button>
+                        </Link>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
 
-                        {JobsApi.map((job, index) => (
+                        {JobsApi.slice(0, 4).map((job, index) => (
                             <div
                                 key={job.id}
                                 className="job-offers bg-white p-5 h-fit rounded-lg shadow-md relative"
@@ -114,13 +117,14 @@ function Job() {
                                 </div>
 
                                 {/* Apply Button */}
+                                {/* Apply Button */}
                                 <div className="button text-center mt-3">
                                     <Link
-                                        to={`/apply/${job.id}`}
+                                        to={`/jobs/${jobsData[index]?.id}`}
                                         className="block"
                                     >
                                         <button className="apply-btn w-full bg-[#feb908] rounded-md p-3 text-black font-semibold hover:bg-[#fea008] hover:transition-all hover:duration-500 hover:text-white cursor-pointer">
-                                            Apply Now
+                                            View Job
                                         </button>
                                     </Link>
                                 </div>

@@ -16,8 +16,10 @@ import {
 //   X,
 } from "lucide-react";
 import Navbars from "../../components/Navbar/Navbars";
+import useScrollRestoration from "../../hooks/ScrollRestoration";
 
 function ApplicationForm() {
+  useScrollRestoration("talent45_jobs_scroll");
   const [cv, setCv] = useState(null);
   const [supportingFiles, setSupportingFiles] = useState([]);
   const [submitted, setSubmitted] = useState(false);

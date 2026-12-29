@@ -11,10 +11,12 @@ import {
     CalendarDays,
 } from "lucide-react";
 import Navbars from "../../components/Navbar/Navbars";
+import useScrollRestoration from "../../hooks/ScrollRestoration";
 
 const tabs = ["Job Description", "Requirements", "Benefits"];
 
 function JobDetails() {
+  useScrollRestoration("talent45_jobs_scroll");
     const navigate = useNavigate();
 
     const { id } = useParams();
@@ -146,8 +148,7 @@ function JobDetails() {
                         to="/jobs"
                         className="inline-flex items-center gap-3 text-slate-700 font-semibold hover:text-blue-700 transition mb-10 font-regular-font"
                     >
-                        <ArrowLeft size={21} />
-                        Back to Jobs
+                        <button className=" flex items-center" onClick={() => navigate(-1)}><ArrowLeft size={21} /> Back to Jobs </button>
                     </Link>
 
                     {/* Main Layout */}

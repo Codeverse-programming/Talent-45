@@ -1,6 +1,7 @@
 /* eslint-disable no-unused-vars */
 import React from 'react'
-import { UserGroup, FolderUser, UserStar, ArrowRight, PersonsHoldingHands, BriefcaseBusiness} from "lucide-react";
+import { UserGroup, FolderUser, UserStar, ArrowRight, PersonsHoldingHands, BriefcaseBusiness } from "lucide-react";
+import { Link } from 'react-router-dom';
 
 function Services() {
     return (
@@ -9,10 +10,12 @@ function Services() {
                 <div className=" px-5 xl:px-20 py-10 mt-16">
                     <div className="heading flex justify-between mb-5">
                         <h1 className=' font-bold-font font-bold text-xl md:text-2xl text-white'>Our Services</h1>
-                        <a href="" className=' font-semibold flex items-center text-white text-sm md:text-lg'>Explore All Services <ArrowRight size={16} /></a>
+                        <Link to="/services" className="whitespace-nowrap rounded-sm bg-[#feb908] px-5 py-3 font-semibold font-semibold-font text-black hover:bg-[#fea008] hover:transition-all hover:duration-500 hover:text-white">
+                            <button className='flex items-center'>Explore All Services <ArrowRight size={16} /></button>
+                        </Link>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-5">
-                        <div className="job-offers bg-blue-100 p-5 h-fit rounded-lg shadow-md">
+                        <div className="job-offers bg-white p-5 h-fit rounded-lg shadow-md">
                             <div className=" bg-[#feb908] p-3 w-fit rounded-md">
                                 <UserGroup size={48} />
                             </div>
@@ -24,10 +27,17 @@ function Services() {
                                     </div>
                                 </div>
                             </div>
+                             <Link
+                                to="/services"
+                                className="mt-6 flex items-center justify-between rounded-lg bg-[#020932] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#feb908] hover:text-[#020932]"
+                            >
+                                See More
+                                <ArrowRight size={18} />
+                            </Link>
                         </div>
                         <div className="bg-white p-5 rounded-lg shadow-md h-fit">
                             <div className="bg-[#feb908] p-3 w-fit rounded-md">
-                                <FolderUser size={48}/>
+                                <FolderUser size={48} />
                             </div>
                             <div className="mt-3">
                                 <div className="job-heading items-center">
@@ -37,6 +47,13 @@ function Services() {
                                     </div>
                                 </div>
                             </div>
+                            <Link
+                                to="/services"
+                                className="mt-6 flex items-center justify-between rounded-lg bg-[#020932] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#feb908] hover:text-[#020932]"
+                            >
+                                See More
+                                <ArrowRight size={18} />
+                            </Link>
                         </div>
                         <div className="job-offers bg-white p-5 rounded-lg shadow-md h-fit">
                             <div className="bg-[#feb908] p-3 w-fit rounded-md">
@@ -50,10 +67,17 @@ function Services() {
                                     </div>
                                 </div>
                             </div>
+                            <Link
+                                to="/services"
+                                className="mt-6 flex items-center justify-between rounded-lg bg-[#020932] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#feb908] hover:text-[#020932]"
+                            >
+                                See More
+                                <ArrowRight size={18} />
+                            </Link>
                         </div>
                         <div className="job-offers bg-white p-5 rounded-lg shadow-md h-fit">
-                             <div className="bg-[#feb908] p-3 w-fit rounded-md">
-                                <PersonsHoldingHands size={48}/>
+                            <div className="bg-[#feb908] p-3 w-fit rounded-md">
+                                <PersonsHoldingHands size={48} />
                             </div>
                             <div className="mt-3">
                                 <div className="job-heading items-center">
@@ -63,9 +87,16 @@ function Services() {
                                     </div>
                                 </div>
                             </div>
+                            <Link
+                                to="/internship-services"
+                                className="mt-6 flex items-center justify-between rounded-lg bg-[#020932] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#feb908] hover:text-[#020932]"
+                            >
+                                See More
+                                <ArrowRight size={18} />
+                            </Link>
                         </div>
                         <div className="job-offers bg-white p-5 rounded-lg shadow-md h-fit">
-                             <div className="bg-[#feb908] p-3 w-fit rounded-md">
+                            <div className="bg-[#feb908] p-3 w-fit rounded-md">
                                 <BriefcaseBusiness size={48} />
                             </div>
                             <div className="mt-3">
@@ -76,6 +107,13 @@ function Services() {
                                     </div>
                                 </div>
                             </div>
+                             <Link
+                                to="/internship-services"
+                                className="mt-6 flex items-center justify-between rounded-lg bg-[#020932] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-[#feb908] hover:text-[#020932]"
+                            >
+                                See More
+                                <ArrowRight size={18} />
+                            </Link>
                         </div>
                     </div>
                 </div>

@@ -6,42 +6,11 @@ import { useLayoutEffect } from "react";
 import { Search, MapPin, Calendar, ArrowRight, UserRoundClockIcon, Handshake, CheckCheck, Check, Mail, BoxesLinkedIcon } from "lucide-react";
 import Layout from '../../components/Layout/Layout';
 import Footer from '../../components/Footer/Footer';
+import useScrollRestoration from '../../hooks/ScrollRestoration';
 
 
 function FindJobs() {
-  useLayoutEffect(() => {
-    // Restore the previous scroll position
-    const savedPosition = sessionStorage.getItem(
-      "talent45_jobs_scroll"
-    );
-
-    if (savedPosition !== null) {
-      requestAnimationFrame(() => {
-        window.scrollTo(0, Number(savedPosition));
-      });
-    }
-
-    // Save the current scroll position
-    const saveScrollPosition = () => {
-      sessionStorage.setItem(
-        "talent45_jobs_scroll",
-        window.scrollY.toString()
-      );
-    };
-
-    window.addEventListener("scroll", saveScrollPosition, {
-      passive: true,
-    });
-
-    return () => {
-      saveScrollPosition();
-
-      window.removeEventListener(
-        "scroll",
-        saveScrollPosition
-      );
-    };
-  }, []);
+  useScrollRestoration("talent45_jobs_scroll");
   return (
     <div>
       <Navbars />

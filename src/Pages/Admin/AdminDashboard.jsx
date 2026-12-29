@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   LayoutDashboard,
   BriefcaseBusiness,
@@ -15,10 +15,12 @@ import {
   Search,
   Plus,
   Menu,
+  Settings,
+  LogOut,
   X,
   CheckCircle,
-//   Clock,
-//   Eye,
+  //   Clock,
+  //   Eye,
   Pencil,
   Trash2,
   Download,
@@ -26,7 +28,7 @@ import {
   LockKeyhole,
   FileText,
   TrendingUp,
-//   MapPin,
+  //   MapPin,
 } from "lucide-react";
 
 const menuItems = [
@@ -253,9 +255,8 @@ const statusStyles = {
 function StatusBadge({ status }) {
   return (
     <span
-      className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
-        statusStyles[status] || "bg-gray-100 text-gray-700"
-      }`}
+      className={`inline-flex rounded-full px-3 py-1 text-xs font-regular-font font-semibold ${statusStyles[status] || "bg-gray-100 text-gray-700"
+        }`}
     >
       {status}
     </span>
@@ -267,8 +268,8 @@ function StatCard({ title, value, icon: Icon, note }) {
     <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm text-gray-500">{title}</p>
-          <h3 className="mt-2 text-2xl font-bold text-[#020932]">
+          <p className="text-sm font-sub-heading-font text-gray-500">{title}</p>
+          <h3 className="mt-2 text-2xl font-regular-font font-bold text-[#020932]">
             {value}
           </h3>
         </div>
@@ -276,7 +277,7 @@ function StatCard({ title, value, icon: Icon, note }) {
           <Icon size={23} />
         </div>
       </div>
-      <p className="mt-3 text-xs text-gray-500">{note}</p>
+      <p className="mt-3 text-xs font-regular-font text-gray-500">{note}</p>
     </div>
   );
 }
@@ -291,7 +292,14 @@ function EmptyState({ message }) {
 }
 
 function AdminDashboard() {
-  const [activeTab, setActiveTab] = useState("Overview");
+
+  // const [activeTab, setActiveTab] = useState("Overview");
+  const [activeTab, setActiveTab] = useState(() => {
+    return localStorage.getItem("talent45_activeTab") || "Overview";
+  });
+  useEffect(() => {
+    localStorage.setItem("talent45_activeTab", activeTab);
+  }, [activeTab]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -399,20 +407,20 @@ function AdminDashboard() {
     return (
       <div className="w-full overflow-x-auto">
         <table className="w-full min-w-175 text-left">
-          <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+          <thead className="bg-gray-50 text-sm uppercase text-gray-500">
             <tr>
               {columns.map((column) => (
-                <th key={column.label} className="px-5 py-4 font-semibold">
+                <th key={column.label} className="px-5 py-4 font-regular-font text-black font-semibold">
                   {column.label}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 text-sm">
+          <tbody className="divide-y divide-gray-100 text-xs">
             {rows.map((row, index) => (
               <tr key={row.id ?? row.email ?? row.name ?? index}>
                 {columns.map((column) => (
-                  <td key={column.label} className="px-5 py-4 text-gray-600">
+                  <td key={column.label} className="px-5 font-regular-font py-4 text-gray-600">
                     {column.render
                       ? column.render(row)
                       : row[column.key] ?? "—"}
@@ -458,10 +466,10 @@ function AdminDashboard() {
       <div className="mt-7 grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div className="overflow-hidden rounded-xl border border-gray-100 bg-white xl:col-span-2">
           <div className="flex items-center justify-between border-b p-5">
-            <h3 className="font-bold text-[#020932]">Recent Applications</h3>
+            <h3 className="font-bold text-[#020932] font-sub-heading-font">Recent Applications</h3>
             <button
               onClick={() => setActiveTab("Applicant Management")}
-              className="text-sm font-semibold text-[#b98200] hover:underline"
+              className="text-sm font-semibold font-regular-font text-[#b98200] hover:underline"
             >
               View all
             </button>
@@ -487,17 +495,17 @@ function AdminDashboard() {
               <ShieldCheck size={25} />
             </div>
             <div>
-              <h3 className="font-bold">Administrator Control</h3>
-              <p className="text-xs text-gray-300">Platform management</p>
+              <h3 className="font-bold font-sub-heading-font">Administrator Control</h3>
+              <p className="text-xs text-gray-300 font-regular-font">Platform management</p>
             </div>
           </div>
-          <p className="mt-6 text-sm leading-6 text-gray-300">
+          <p className="mt-6 text-sm leading-6 font-regular-font text-gray-300">
             Review employer recruitment requests before approving and
             publishing vacancies on the Talent45 job board.
           </p>
           <button
             onClick={() => setActiveTab("Recruitment Management")}
-            className="mt-6 w-full rounded-lg bg-[#feb908] px-4 py-3 text-sm font-bold text-[#020932] hover:bg-[#fea008]"
+            className="mt-6 w-full rounded-lg font-regular-font bg-[#feb908] px-4 py-3 text-sm font-bold text-[#020932] hover:bg-[#fea008]"
           >
             Review Recruitment Requests
           </button>
@@ -506,7 +514,7 @@ function AdminDashboard() {
 
       <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div className="rounded-xl border border-gray-100 bg-white p-5">
-          <h3 className="mb-4 font-bold text-[#020932]">
+          <h3 className="mb-4 font-sub-heading-font font-bold text-[#020932]">
             Pending Actions
           </h3>
           {[
@@ -531,8 +539,8 @@ function AdminDashboard() {
               onClick={() => setActiveTab(item.tab)}
               className="flex w-full items-center justify-between border-b py-3 text-left text-sm last:border-0"
             >
-              <span className="text-gray-600">{item.label}</span>
-              <span className="rounded-full bg-yellow-100 px-3 py-1 font-bold text-yellow-800">
+              <span className="text-gray-600 font-regular-font">{item.label}</span>
+              <span className="rounded-full font-sub-heading-font bg-yellow-100 px-3 py-1 font-bold text-yellow-800">
                 {item.count}
               </span>
             </button>
@@ -540,7 +548,7 @@ function AdminDashboard() {
         </div>
 
         <div className="rounded-xl border border-gray-100 bg-white p-5">
-          <h3 className="mb-4 font-bold text-[#020932]">
+          <h3 className="mb-4 font-bold font-sub-heading-font text-[#020932]">
             Quick Navigation
           </h3>
           <div className="grid grid-cols-2 gap-3">
@@ -553,7 +561,7 @@ function AdminDashboard() {
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className="flex items-center gap-2 rounded-lg border border-gray-100 p-3 text-left text-sm font-semibold text-[#020932] hover:border-[#feb908] hover:bg-yellow-50"
+                className="flex items-center gap-2 font-regular-font rounded-lg border border-gray-100 p-3 text-left text-sm font-semibold text-[#020932] hover:border-[#feb908] hover:bg-yellow-50"
               >
                 <Icon size={18} className="text-yellow-600" />
                 {label}
@@ -569,14 +577,14 @@ function AdminDashboard() {
     <div className="rounded-xl border border-gray-100 bg-white">
       <div className="flex flex-col justify-between gap-4 border-b p-5 sm:flex-row sm:items-center">
         <div>
-          <h3 className="font-bold text-[#020932]">All Vacancies</h3>
-          <p className="mt-1 text-xs text-gray-500">
+          <h3 className="font-bold text-[#020932] font-sub-heading-font">All Vacancies</h3>
+          <p className="mt-1 text-xs font-regular-font text-gray-500">
             Review and manage job listings.
           </p>
         </div>
         <button
           onClick={() => setShowJobForm(!showJobForm)}
-          className="flex items-center justify-center gap-2 rounded-lg bg-[#feb908] px-4 py-2.5 text-sm font-bold text-[#020932] hover:bg-[#fea008]"
+          className="flex items-center font-regular-font justify-center gap-2 rounded-lg bg-[#feb908] px-4 py-2.5 text-sm font-bold text-[#020932] hover:bg-[#fea008]"
         >
           <Plus size={17} /> Create Vacancy
         </button>
@@ -589,26 +597,26 @@ function AdminDashboard() {
             placeholder="Job title"
             value={jobForm.title}
             onChange={(e) => setJobForm({ ...jobForm, title: e.target.value })}
-            className="rounded-lg border bg-white px-4 py-3 text-sm outline-none focus:border-yellow-500"
+            className="rounded-lg border placeholder:font-regular-font font-sub-heading-font bg-white px-4 py-3 text-sm outline-none focus:border-yellow-500"
           />
           <input
             required
             placeholder="Company name"
             value={jobForm.company}
             onChange={(e) => setJobForm({ ...jobForm, company: e.target.value })}
-            className="rounded-lg border bg-white px-4 py-3 text-sm outline-none focus:border-yellow-500"
+            className="rounded-lg border bg-white placeholder:font-regular-font font-sub-heading-font px-4 py-3 text-sm outline-none focus:border-yellow-500"
           />
           <input
             required
             placeholder="Location"
             value={jobForm.location}
             onChange={(e) => setJobForm({ ...jobForm, location: e.target.value })}
-            className="rounded-lg border bg-white px-4 py-3 text-sm outline-none focus:border-yellow-500"
+            className="rounded-lg border bg-white  placeholder:font-regular-font font-sub-heading-font px-4 py-3 text-sm outline-none focus:border-yellow-500"
           />
           <select
             value={jobForm.type}
             onChange={(e) => setJobForm({ ...jobForm, type: e.target.value })}
-            className="rounded-lg border bg-white px-4 py-3 text-sm"
+            className="rounded-lg border bg-white placeholder:font-regular-font font-sub-heading-font px-4 py-3 text-sm"
           >
             <option>Full-time</option>
             <option>Part-time</option>
@@ -617,13 +625,13 @@ function AdminDashboard() {
             <option>Internship</option>
           </select>
           <div className="flex gap-3 md:col-span-2">
-            <button className="rounded-lg bg-[#020932] px-5 py-2.5 text-sm font-semibold text-white">
+            <button className="rounded-lg font-regular-font bg-[#020932] px-5 py-2.5 text-sm font-semibold text-white">
               Save Vacancy
             </button>
             <button
               type="button"
               onClick={() => setShowJobForm(false)}
-              className="rounded-lg border px-5 py-2.5 text-sm"
+              className="rounded-lg font-regular-font border px-5 py-2.5 text-sm"
             >
               Cancel
             </button>
@@ -687,7 +695,7 @@ function AdminDashboard() {
         filtered(jobs, ["title", "company", "location", "status"]),
         "No vacancies found."
       )}
-      <p className="border-t p-4 text-xs text-gray-500">
+      <p className="border-t font-regular-font p-4 text-xs text-gray-500">
         Pending vacancies are not published until an administrator approves them.
       </p>
     </div>
@@ -696,8 +704,8 @@ function AdminDashboard() {
   const renderApplicants = () => (
     <div className="rounded-xl border border-gray-100 bg-white">
       <div className="border-b p-5">
-        <h3 className="font-bold text-[#020932]">Applicant Applications</h3>
-        <p className="mt-1 text-xs text-gray-500">
+        <h3 className="font-bold text-[#020932] font-sub-heading-font">Applicant Applications</h3>
+        <p className="mt-1 text-xs text-gray-500 font-regular-font">
           Screen candidates and update application progress.
         </p>
       </div>
@@ -740,8 +748,8 @@ function AdminDashboard() {
   const renderEmployers = () => (
     <div className="rounded-xl border border-gray-100 bg-white">
       <div className="border-b p-5">
-        <h3 className="font-bold text-[#020932]">Registered Organisations</h3>
-        <p className="mt-1 text-xs text-gray-500">
+        <h3 className="font-bold text-[#020932] font-sub-heading-font">Registered Organisations</h3>
+        <p className="mt-1 text-xs text-gray-500 font-regular-font">
           Verify and manage employer accounts.
         </p>
       </div>
@@ -793,8 +801,8 @@ function AdminDashboard() {
   const renderRecruitment = () => (
     <div className="rounded-xl border border-gray-100 bg-white">
       <div className="border-b p-5">
-        <h3 className="font-bold text-[#020932]">Client Recruitment Assignments</h3>
-        <p className="mt-1 text-xs text-gray-500">
+        <h3 className="font-bold text-[#020932] font-sub-heading-font">Client Recruitment Assignments</h3>
+        <p className="mt-1 text-xs font-regular-font text-gray-500">
           Review recruitment requests and monitor consultant assignments.
         </p>
       </div>
@@ -850,8 +858,8 @@ function AdminDashboard() {
   const renderInternships = () => (
     <div className="rounded-xl border border-gray-100 bg-white">
       <div className="border-b p-5">
-        <h3 className="font-bold text-[#020932]">Internship Records</h3>
-        <p className="mt-1 text-xs text-gray-500">
+        <h3 className="font-bold text-[#020932] font-sub-heading-font">Internship Records</h3>
+        <p className="mt-1 text-xs font-regular-font text-gray-500">
           Monitor interns, programmes and partner companies.
         </p>
       </div>
@@ -891,8 +899,8 @@ function AdminDashboard() {
   const renderCareerServices = () => (
     <div className="rounded-xl border border-gray-100 bg-white">
       <div className="border-b p-5">
-        <h3 className="font-bold text-[#020932]">Career Service Requests</h3>
-        <p className="mt-1 text-xs text-gray-500">
+        <h3 className="font-bold text-[#020932] font-sub-heading-font">Career Service Requests</h3>
+        <p className="mt-1 text-xs font-regular-font text-gray-500">
           Manage career development and job readiness services.
         </p>
       </div>
@@ -932,8 +940,8 @@ function AdminDashboard() {
   const renderPayments = () => (
     <div className="rounded-xl border border-gray-100 bg-white">
       <div className="border-b p-5">
-        <h3 className="font-bold text-[#020932]">Invoices & Transactions</h3>
-        <p className="mt-1 text-xs text-gray-500">
+        <h3 className="font-bold font-sub-heading-font text-[#020932]">Invoices & Transactions</h3>
+        <p className="mt-1 font-regular-font text-xs text-gray-500">
           Monitor client invoices and service payments.
         </p>
       </div>
@@ -981,10 +989,10 @@ function AdminDashboard() {
   const renderCommunications = () => (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
       <div className="rounded-xl border border-gray-100 bg-white p-5">
-        <h3 className="mb-5 font-bold text-[#020932]">Send Notification</h3>
+        <h3 className="mb-5 font-bold text-[#020932] font-sub-heading-font">Send Notification</h3>
         <form onSubmit={handleSendMessage} className="space-y-4">
           <div>
-            <label className="mb-2 block text-sm font-semibold">Recipient</label>
+            <label className="mb-2 block font-regular-font text-sm font-semibold">Recipient</label>
             <input
               required
               value={messageForm.recipient}
@@ -992,11 +1000,11 @@ function AdminDashboard() {
                 setMessageForm({ ...messageForm, recipient: e.target.value })
               }
               placeholder="Applicant name or email"
-              className="w-full rounded-lg border px-4 py-3 text-sm outline-none focus:border-yellow-500"
+              className="w-full rounded-lg border px-4 py-3 placeholder:font-regular-font font-sub-heading-font text-sm outline-none focus:border-yellow-500"
             />
           </div>
           <div>
-            <label className="mb-2 block text-sm font-semibold">Subject</label>
+            <label className="mb-2 block font-regular-font text-sm font-semibold">Subject</label>
             <input
               required
               value={messageForm.subject}
@@ -1004,11 +1012,11 @@ function AdminDashboard() {
                 setMessageForm({ ...messageForm, subject: e.target.value })
               }
               placeholder="Notification subject"
-              className="w-full rounded-lg border px-4 py-3 text-sm outline-none focus:border-yellow-500"
+              className="w-full rounded-lg border placeholder:font-regular-font font-sub-heading-font px-4 py-3 text-sm outline-none focus:border-yellow-500"
             />
           </div>
           <div>
-            <label className="mb-2 block text-sm font-semibold">Message</label>
+            <label className="mb-2 block text-sm font-regular-font font-semibold">Message</label>
             <textarea
               required
               rows="5"
@@ -1017,31 +1025,31 @@ function AdminDashboard() {
                 setMessageForm({ ...messageForm, message: e.target.value })
               }
               placeholder="Write your message..."
-              className="w-full rounded-lg border px-4 py-3 text-sm outline-none focus:border-yellow-500"
+              className="w-full rounded-lg border px-4 py-3 placeholder:font-regular-font font-sub-heading-font text-sm outline-none focus:border-yellow-500"
             />
           </div>
-          <button className="flex items-center gap-2 rounded-lg bg-[#020932] px-5 py-3 text-sm font-bold text-white hover:bg-blue-900">
+          <button className="flex font-regular-font items-center gap-2 rounded-lg bg-[#020932] px-5 py-3 text-sm font-bold text-white hover:bg-blue-900">
             <Send size={16} /> Send Notification
           </button>
         </form>
       </div>
 
       <div className="rounded-xl border border-gray-100 bg-white p-5">
-        <h3 className="mb-5 font-bold text-[#020932]">Message History</h3>
+        <h3 className="mb-5 font-bold font-sub-heading-font text-[#020932]">Message History</h3>
         <div className="space-y-4">
           {messages.map((message) => (
             <div key={message.id} className="rounded-lg border p-4">
               <div className="flex items-center justify-between gap-3">
-                <p className="font-semibold text-[#020932]">
+                <p className="font-semibold font-sub-heading-font text-[#020932]">
                   {message.subject}
                 </p>
-                <StatusBadge status={message.status} />
+                <StatusBadge status={message.status} className="font-regular-font" />
               </div>
-              <p className="mt-2 text-sm text-gray-600">
+              <p className="mt-2 text-sm font-regular-font text-gray-600">
                 To: {message.recipient}
               </p>
-              <p className="mt-2 text-sm text-gray-500">{message.message}</p>
-              <p className="mt-3 text-xs text-gray-400">{message.date}</p>
+              <p className="mt-2 text-sm font-regular-font text-gray-500">{message.message}</p>
+              <p className="mt-3 text-xs font-regular-font text-gray-400">{message.date}</p>
             </div>
           ))}
           {!messages.length && <EmptyState message="No messages sent yet." />}
@@ -1062,14 +1070,14 @@ function AdminDashboard() {
       <div className="mt-7 rounded-xl border border-gray-100 bg-white p-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <h3 className="font-bold text-[#020932]">Operational Summary</h3>
-            <p className="mt-1 text-xs text-gray-500">
+            <h3 className="font-bold text-[#020932] font-sub-heading-font">Operational Summary</h3>
+            <p className="mt-1 text-xs text-gray-500 font-regular-font">
               Current records grouped by operational status.
             </p>
           </div>
           <button
             onClick={() => notify("Connect a reporting service to export official reports.")}
-            className="flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold"
+            className="flex items-center gap-2 font-regular-font rounded-lg border px-4 py-2 text-sm font-semibold"
           >
             <Download size={16} /> Export Report
           </button>
@@ -1084,8 +1092,8 @@ function AdminDashboard() {
             ["Active interns", interns.filter((i) => i.status === "Active").length],
           ].map(([label, count]) => (
             <div key={label} className="flex items-center justify-between rounded-lg bg-gray-50 p-4">
-              <span className="text-sm text-gray-600">{label}</span>
-              <span className="text-lg font-bold text-[#020932]">{count}</span>
+              <span className="text-sm text-gray-600 font-sub-heading-font">{label}</span>
+              <span className="text-lg font-bold font-regular-font text-[#020932]">{count}</span>
             </div>
           ))}
         </div>
@@ -1096,8 +1104,8 @@ function AdminDashboard() {
   const renderUsers = () => (
     <div className="rounded-xl border border-gray-100 bg-white">
       <div className="border-b p-5">
-        <h3 className="font-bold text-[#020932]">Administrator Accounts</h3>
-        <p className="mt-1 text-xs text-gray-500">
+        <h3 className="font-bold text-[#020932] font-sub-heading-font">Administrator Accounts</h3>
+        <p className="mt-1 text-xs text-gray-500 font-regular-font">
           Review administrator roles and account status.
         </p>
       </div>
@@ -1141,9 +1149,9 @@ function AdminDashboard() {
                       previous.map((item) =>
                         item.id === row.id
                           ? {
-                              ...item,
-                              status: item.status === "Active" ? "Inactive" : "Active",
-                            }
+                            ...item,
+                            status: item.status === "Active" ? "Inactive" : "Active",
+                          }
                           : item
                       )
                     )
@@ -1160,7 +1168,7 @@ function AdminDashboard() {
         filtered(users, ["name", "email", "role", "status"]),
         "No administrator accounts found."
       )}
-      <p className="border-t p-4 text-xs text-gray-500">
+      <p className="border-t p-4 text-xs font-regular-font text-gray-500">
         Real account creation and permission enforcement must be handled by the authentication and backend system.
       </p>
     </div>
@@ -1208,18 +1216,15 @@ function AdminDashboard() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-65 flex-col bg-[#020932] text-white transition-transform duration-300 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } lg:translate-x-0`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-65 flex-col bg-[#020932] text-white transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          } lg:translate-x-0`}
       >
         <div className="flex h-20 items-center justify-between border-b border-white/10 px-6">
           <div>
-            <h1 className="text-2xl font-extrabold tracking-wide">
+            <h1 className="text-2xl font-bold font-regular-font tracking-wide">
               Talent<span className="text-[#feb908]">45</span>
             </h1>
-            <p className="text-[10px] uppercase tracking-[3px] text-gray-400">
-              Administration
-            </p>
+            <p className="text-xs font-sub-heading-font text-blue-200">Administration Portal</p>
           </div>
           <button
             onClick={() => setSidebarOpen(false)}
@@ -1232,20 +1237,16 @@ function AdminDashboard() {
         <div className="px-5 py-5">
           <div className="rounded-xl border border-white/10 bg-white/5 p-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#feb908] font-bold text-[#020932]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#feb908] font-bold text-[#020932]">
                 A
               </div>
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold">Admin User</p>
-                <p className="text-xs text-gray-400">Super Administrator</p>
+                <p className="text-sm font-semibold font-regular-font truncate">Admin User</p>
+                <p className="text-xs font-regular-font text-blue-200">Super Administrator</p>
               </div>
             </div>
           </div>
         </div>
-
-        <p className="px-6 pb-3 text-[10px] font-bold uppercase tracking-[2px] text-gray-500">
-          Main Menu
-        </p>
 
         <nav className="flex-1 space-y-1 overflow-y-auto px-3 pb-5">
           {menuItems.map((item) => {
@@ -1260,11 +1261,10 @@ function AdminDashboard() {
                   setSidebarOpen(false);
                   setSearchTerm("");
                 }}
-                className={`flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left text-sm transition ${
-                  active
-                    ? "bg-[#feb908] font-bold text-[#020932]"
-                    : "text-gray-300 hover:bg-white/10 hover:text-white"
-                }`}
+                className={`flex w-full items-center gap-3 rounded-lg px-4 py-3 text-left font-sub-heading-font text-sm transition ${active
+                  ? "bg-[#feb908] font-bold text-[#020932]"
+                  : "text-gray-300 hover:bg-white/10 hover:text-white"
+                  }`}
               >
                 <Icon size={18} />
                 {item.name}
@@ -1273,9 +1273,16 @@ function AdminDashboard() {
           })}
         </nav>
 
-        <div className="border-t border-white/10 p-5">
-          <p className="text-xs text-gray-500">Talent45 Admin Portal</p>
-          <p className="mt-1 text-xs text-gray-400">Platform management</p>
+        <div className="p-4 border-t border-white/10">
+          <button className="flex items-center gap-3 text-sm font-sub-heading-font text-blue-100 hover:text-[#feb908] px-4 py-3">
+            <Settings size={19} />
+            Settings
+          </button>
+
+          <button className="flex items-center gap-3 text-sm font-sub-heading-font text-blue-100 hover:text-red-300 px-4 py-3">
+            <LogOut size={19} />
+            Logout
+          </button>
         </div>
       </aside>
 
@@ -1290,10 +1297,10 @@ function AdminDashboard() {
               <Menu size={23} />
             </button>
             <div className="min-w-0">
-              <h2 className="truncate text-lg font-bold text-[#020932] sm:text-xl">
+              <h2 className="truncate font-sub-heading-font text-lg font-bold text-[#020932] sm:text-xl">
                 {heading[activeTab]}
               </h2>
-              <p className="hidden text-xs text-gray-500 sm:block">
+              <p className="hidden text-xs font-regular-font text-gray-500 sm:block">
                 Welcome to the Talent45 administration portal.
               </p>
             </div>
@@ -1306,7 +1313,7 @@ function AdminDashboard() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search records..."
-                className="w-36 bg-transparent text-sm outline-none"
+                className="w-36 bg-transparent placeholder:font-regular-font font-sub-heading-font text-sm outline-none"
               />
             </div>
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#020932] font-bold text-[#feb908]">
@@ -1318,12 +1325,12 @@ function AdminDashboard() {
         <div className="p-4 sm:p-7">
           <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
-              <p className="text-sm text-gray-500">Dashboard / {activeTab}</p>
-              <h2 className="mt-1 text-xl font-bold text-[#020932]">
+              <h2 className="mt-1 text-lg sm:text-xl font-bold font-sub-heading-font text-[#020932]">
                 {activeTab}
               </h2>
+              <p className="text-sm font-regular-font text-gray-500">Dashboard / {activeTab}</p>
             </div>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs font-regular-font text-gray-500">
               Administrator workspace
             </p>
           </div>

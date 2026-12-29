@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { Menu, X, User2 } from "lucide-react";
 import { ChevronDown } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 
 const Navbars = () => {
@@ -31,6 +31,7 @@ const Navbars = () => {
       to: "/jobs",
       dropdown: [
         { name: "Browse Jobs", to: "/jobs" },
+        { name: "Browse Internships", to: "/internship-services" },
         { name: "Remote Jobs", to: "/jobs/remote" },
         { name: "Featured Jobs", to: "/jobs/featured" },
         { name: "Job Categories", to: "/jobs/categories" },
@@ -57,6 +58,10 @@ const Navbars = () => {
     {
       name: "About Us",
       to: "/about",
+    },
+    {
+      name: "Services",
+      to: "/services",
     },
     {
       name: "Contact",
@@ -102,15 +107,18 @@ const Navbars = () => {
             {navLinks.map((link, index) => (
               <li key={index} className="relative group">
 
-                <Link
+                <NavLink
                   to={link.to}
-                  className={`whitespace-nowrap text-xs font-semibold font-regular-font
+                  end={link.to === "/"}
+                  className={({ isActive }) =>
+                    `whitespace-nowrap text-xs font-semibold font-regular-font
         flex items-center gap-1 transition-colors duration-500
-        hover:border-b-4 border-b-[#feb908] hover:text-blue-800
-        ${index === 0
+        hover:border-b-4 hover:border-b-[#feb908] hover:text-blue-800
+        ${isActive
                       ? "text-blue-950 border-b-4 border-b-[#feb908]"
-                      : "text-black"
-                    }`}
+                      : "text-black border-b-4 border-transparent"
+                    }`
+                  }
                 >
                   {link.name}
 
@@ -120,7 +128,7 @@ const Navbars = () => {
                       className="transition-transform duration-300 group-hover:rotate-180"
                     />
                   )}
-                </Link>
+                </NavLink>
 
                 {/* Dropdown */}
                 {link.dropdown && (
@@ -129,15 +137,20 @@ const Navbars = () => {
         py-3 group-hover:block">
 
                     {link.dropdown.map((item, i) => (
-                      <Link
+                      <NavLink
                         key={i}
                         to={item.to}
-                        className="block px-5 py-3 font-medium font-regular-font text-sm text-slate-700 transition-all duration-300
-              hover:bg-blue-50 hover:text-blue-950
-              hover:border-l-4 hover:border-[#feb908]"
+                        className={({ isActive }) =>
+                          `block px-5 py-3 font-medium font-regular-font text-sm
+                    transition-all duration-300
+                    ${isActive
+                            ? "bg-blue-50 text-blue-950 border-l-4 border-[#feb908]"
+                            : "text-slate-700 border-l-4 border-transparent hover:bg-blue-50 hover:text-blue-950 hover:border-[#feb908]"
+                          }`
+                        }
                       >
                         {item.name}
-                      </Link>
+                      </NavLink>
                     ))}
 
                   </div>
