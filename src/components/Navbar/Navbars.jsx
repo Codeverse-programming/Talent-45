@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { Menu, X, User2 } from "lucide-react";
 import { ChevronDown } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
+import ThemeToggle from "../ThemeToggle/ThemeToggle";
 
 
 const Navbars = () => {
@@ -180,6 +181,7 @@ const Navbars = () => {
         </nav>
         {/* Login and Register */}
         <div className="hidden items-center xl:flex gap-5">
+          <ThemeToggle />
           <a
             href="#login"
             className="whitespace-nowrap text-sm text-black font-semibold-font font-semibold flex items-center gap-2"

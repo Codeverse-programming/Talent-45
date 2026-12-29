@@ -1,25 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@900&display=swap");
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz@0,14..32;1,14..32&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz@0,14..32;1,14..32&display=swap");
 
-
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,700;1,700&display=swap');
-
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,700;1,700&display=swap");
 
 @theme {
-    --font-regular-font: "Poppins", sans-serif;
-    --font-semibold-font: "Poppins", sans-serif;
-    --font-bold-font: "Poppins", sans-serif;
-    --font-black-font: "Poppins", sans-serif;
-    --new-bg-color: #feb908;
-    --font-sub-heading-font: "Plus Jakarta Sans", sans-serif;
-    --font-paragraph-font: "Inter", sans-serif;
+  --font-regular-font: "Poppins", sans-serif;
+  --font-semibold-font: "Poppins", sans-serif;
+  --font-bold-font: "Poppins", sans-serif;
+  --font-black-font: "Poppins", sans-serif;
+  --new-bg-color: #feb908;
+  --font-sub-heading-font: "Plus Jakarta Sans", sans-serif;
+  --font-paragraph-font: "Inter", sans-serif;
 }
-
-
 
 @import "tailwindcss";
 @import "flowbite-react/plugin/tailwindcss";
@@ -27,4 +23,130 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* =====================================
+   TALENT45 THEME SYSTEM
+===================================== */
+
+/* LIGHT THEME */
+:root {
+  color-scheme: light;
+
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-input: #ffffff;
+
+  --text-primary: #020932;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+
+  --border-color: #e2e8f0;
+
+  --accent: #feb908;
+  --accent-hover: #fea008;
+
+  --nav-bg: #ffffff;
+  --footer-bg: #020932;
+}
+
+/* DARK THEME */
+html.dark {
+  color-scheme: dark;
+
+  --bg-primary: #020932;
+  --bg-secondary: #07143d;
+  --bg-card: #0d1b45;
+  --bg-input: #101f4b;
+
+  --text-primary: #ffffff;
+  --text-secondary: #b8c4dc;
+  --text-muted: #91a0bd;
+
+  --border-color: #26375f;
+
+  --accent: #feb908;
+  --accent-hover: #fea008;
+
+  --nav-bg: #07143d;
+  --footer-bg: #010621;
+}
+
+/* =====================================
+   GLOBAL STYLES
+===================================== */
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Backgrounds */
+.theme-bg {
+  background-color: var(--bg-primary);
+}
+
+.theme-bg-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.theme-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.theme-nav {
+  background-color: var(--nav-bg);
+}
+
+/* Text */
+.theme-text {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+/* Borders */
+.theme-border {
+  border-color: var(--border-color);
+}
+
+/* Inputs */
+.theme-input {
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.theme-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Accent buttons */
+.theme-button {
+  background-color: var(--accent);
+  color: #020932;
+  transition: background-color 0.3s ease;
+}
+
+.theme-button:hover {
+  background-color: var(--accent-hover);
+}
+
+/* Smooth theme transitions */
+.theme-transition {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
 }

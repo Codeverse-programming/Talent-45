@@ -18,32 +18,35 @@ import InternshipList from "./Pages/InternshipList/InternshipList"
 import InternshipDetails from "./Pages/InternshipDetails/InternshipDetails"
 import InternshipApplication from "./Pages/InternshipApplication/InternshipApplication"
 import BackToTop from "./components/BackToTop/BackToTop"
+import { ThemeProvider } from "./Context/ThemeContext"
 
 function App() {
   return (
-    <HashRouter>
-      <BackToTop />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/home-other" element={<HomeOther />} />
-        <Route path="/jobs" element={<FindJobs />} />
-        <Route path="/jobs/:id" element={<JobDetails />} />
-        <Route path="/apply/:id" element={<ApplicationForm />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/dashboard" element={<ApplicantDashboard />} />
-        <Route path="/employer" element={<EmployerPortal />} />
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/internship-services" element={<InternshipServices />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/services-contact" element={<ServicesContact />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/job-placement" element={<JobPlacement />} />
-        <Route path="/internships" element={<InternshipList />} />
-        <Route path="/internships/:id" element={<InternshipDetails />} />
-        <Route path="/internships/:id/apply" element={<InternshipApplication />} />
-      </Routes>
-    </HashRouter>
+    <ThemeProvider>
+      <HashRouter>
+        <BackToTop />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/home-other" element={<HomeOther />} />
+          <Route path="/jobs" element={<FindJobs />} />
+          <Route path="/jobs/:id" element={<JobDetails />} />
+          <Route path="/apply/:id" element={<ApplicationForm />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/dashboard" element={<ApplicantDashboard />} />
+          <Route path="/employer" element={<EmployerPortal />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/internship-services" element={<InternshipServices />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/services-contact" element={<ServicesContact />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/job-placement" element={<JobPlacement />} />
+          <Route path="/internships" element={<InternshipList />} />
+          <Route path="/internships/:id" element={<InternshipDetails />} />
+          <Route path="/internships/:id/apply" element={<InternshipApplication />} />
+        </Routes>
+      </HashRouter>
+    </ThemeProvider>
   )
 }
 
