@@ -53,7 +53,7 @@ function InternshipDetails() {
       <main className="bg-[#f5f7fc] font-regular-font">
 
         {/* HEADER */}
-        <section className="bg-[#020932] px-5 py-14 text-white md:px-12 lg:px-20">
+        <section className="bg-[#020932] px-5 pt-30 pb-20 text-white md:px-12 lg:px-20">
 
           <div className="mx-auto max-w-9xl">
 
