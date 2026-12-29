@@ -181,7 +181,7 @@ const Navbars = () => {
         </nav>
         {/* Login and Register */}
         <div className="hidden items-center xl:flex gap-5">
-          <ThemeToggle />
+          {/* <ThemeToggle /> */}
           <a
             href="#login"
             className="whitespace-nowrap text-sm text-black font-semibold-font font-semibold flex items-center gap-2"
