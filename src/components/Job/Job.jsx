@@ -36,9 +36,9 @@ function Job() {
         <div className=' font-regular-font'>
             <section className="job-section">
                 <div className=" px-5 xl:px-20 mt-10">
-                    <div className="heading flex justify-between mb-5">
-                        <h1 className=' font-bold-font font-bold text-lg md:text-2xl'>Featured Job <br className=' sm:hidden' /> Opportunities</h1>
-                        <Link to="/jobs" className="whitespace-nowrap rounded-sm bg-[#020932] px-5 py-3 font-semibold font-semibold-font text-white hover:bg-blue-700 hover:transition-all hover:duration-500 hover:text-white">
+                    <div className="heading flex items-center justify-between mb-5">
+                        <h1 className=' font-bold-font font-bold text-sm sm:text-lg md:text-2xl'>Featured Job <br className=' sm:hidden' /> Opportunities</h1>
+                        <Link to="/jobs" className="whitespace-nowrap text-xs md:text-sm rounded-sm bg-[#020932] px-5 py-3 font-semibold font-semibold-font text-white hover:bg-blue-700 hover:transition-all hover:duration-500 hover:text-white">
                             <button className='flex items-center'>View All Jobs<ArrowRight size={16} /></button>
                         </Link>
                     </div>

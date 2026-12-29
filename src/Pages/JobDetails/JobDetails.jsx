@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import Navbars from "../../components/Navbar/Navbars";
 import useScrollRestoration from "../../hooks/ScrollRestoration";
+import Footer from "../../components/Footer/Footer";
 
 const tabs = ["Job Description", "Requirements", "Benefits"];
 
@@ -41,7 +42,6 @@ function JobDetails() {
     if (!job) {
         return (
             <section>
-                <Navbars />
                 <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 px-4">
                     <h2 className="text-3xl font-bold text-slate-900 mb-3 font-sub-heading-font">
                         Job Not Found
@@ -137,7 +137,7 @@ function JobDetails() {
         <section>
             <Navbars />
 
-            <div className="min-h-screen bg-slate-50 pt-30 sm:py-30 md:py-30">
+            <div className="min-h-screen bg-slate-50 pt-30 pb-24 sm:py-30 md:py-30">
                 <div className=" px-6 lg:max-w-8xl mx-auto xl:px-20">
 
                     {/* Back to Jobs */}
@@ -287,6 +287,8 @@ function JobDetails() {
                     </div>
                 </div>
             </div>
+
+            <Footer />
         </section>
     );
 }

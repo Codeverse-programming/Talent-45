@@ -18,7 +18,7 @@ function Layout() {
         <div className='px-5 xl:px-20 my-10'>
           <div className="grid grid-cols-12 gap-3">
             <div className="job-type bg-white shadow-2xl col-span-12 md:col-span-3 w-full p-5 h-fit md:sticky md:top-24">
-              <h1 className=' font-sub-heading-font text-3xl pb-4'>Filter Jobs</h1>
+              <h1 className=' font-sub-heading-font text-2xl md:text-3xl pb-4'>Filter Jobs</h1>
               <div className="type">
                 <h3 className=' font-sub-heading-font pb-3'>Job Type</h3>
                 <form action="">
@@ -73,8 +73,8 @@ function Layout() {
             </div>
             <div className="jobs col-span-12 md:col-span-9 w-full md:p-5">
               <div className="heading flex items-center mt-5 justify-between mb-5">
-                <h3 className=' font-sub-heading-font text-lg md:text-xl mt-5'>Showing 1-6 of 120 jobs</h3>
-                <select name="" id="" className=' bg-white p-1 w-fit border-2 border-gray-300 rounded-lg focus:border-2 focus:border-gray-300 outline-0 font-regular-font'>
+                <h3 className=' font-sub-heading-font text-sm md:text-xl mt-5'>Showing 1-6 of 120 jobs</h3>
+                <select name="" id="" className=' bg-white p-1 text-sm md:text-sm w-fit border-2 border-gray-300 rounded-lg focus:border-2 focus:border-gray-300 outline-0 font-regular-font'>
                   <option value="" className=' font-regular-font'>Most Recent</option>
                 </select>
               </div>
